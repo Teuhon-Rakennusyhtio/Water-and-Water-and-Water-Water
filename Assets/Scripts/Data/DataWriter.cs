@@ -42,9 +42,9 @@ namespace WaWaWW
         public void PrintFile()
         {
             GameData data = ReturnFile();
-            Debug.Log(data.finishTime);
-            Debug.Log(data.name);
-            Debug.Log(data.score);
+            Debug.Log("data.finishTime = " + data.finishTime);
+            Debug.Log("data.name = " + data.name);
+            Debug.Log("data.score = " + data.score);
         }
         
 
