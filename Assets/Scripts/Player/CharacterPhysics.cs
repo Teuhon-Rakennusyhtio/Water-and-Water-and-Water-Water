@@ -16,9 +16,12 @@ namespace WaWaWW
         public float YVelocity { get { return _velocity.y; } set { _velocity.Set(_velocity.x, value); } }
 
         public bool IsGrounded { private set; get; }
+        public bool IsHeadBonked { private set; get; }
         Collider2D _collider;
         Vector2 _velocity;
+        Vector2 _lastGoodPosition;
         LayerMask _groundLayer;
+        bool _gotStoppedLastFrame;
 
         // Start is called before the first frame update
         void Start()
@@ -46,10 +49,11 @@ namespace WaWaWW
 
         void CalculateGravity()
         {
-
+            Debug.Log(_velocity);
             CheckIfGrounded();
-
-            if (IsGrounded && _velocity.y <= 0)
+            CheckIfHeadBonked();
+            
+            if (IsGrounded && !IsHeadBonked && _velocity.y <= 0)
             {
                 HandleSlopesHorizontal();
             }
@@ -58,19 +62,42 @@ namespace WaWaWW
                 Vector2 lastPosition = transform.position;
                 Vector2 direction = _velocity.normalized;
                 float distance = _velocity.magnitude * Time.deltaTime;
-                float groundedOffset = IsGrounded ? 0.01f : 0f;
-                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * groundedOffset, _collider.bounds.size, 0, direction, distance, LayerMask.GetMask("Ground"));
+                float offset = 0f;
+
+                if (IsGrounded && !IsHeadBonked)
+                {
+                    offset = 0.01f;
+                }
+                else if (IsHeadBonked && !IsGrounded)
+                {
+                    offset = -0.01f;
+                }
+
+                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * offset, _collider.bounds.size, 0, direction, distance, _groundLayer);
                 if (!hit)
                 {
                     transform.position += (Vector3)_velocity * Time.deltaTime;
                 }
                 else
                 {
-                    Debug.Log("yes");
-                    transform.position = hit.centroid;
+                    //Debug.Log("yes");
+                    transform.position = hit.centroid - direction * offset * 2;
+                    _gotStoppedLastFrame = true;
                     //HandleSlopesHorizontal();
                 }
             }
+
+            CheckIfGrounded();
+            CheckIfHeadBonked();
+            if (IsGrounded && IsHeadBonked)
+            {
+                transform.position = _lastGoodPosition;
+            }
+            else if (!_gotStoppedLastFrame)
+            {
+                _lastGoodPosition = transform.position;
+            }
+            _gotStoppedLastFrame = false;
         }
 
         void CheckIfGrounded()
@@ -79,11 +106,23 @@ namespace WaWaWW
             bool grounded = Physics2D.OverlapBox((Vector2)transform.position - Vector2.up * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
             if (IsGrounded != grounded)
             {
-                Debug.Log($"Grounded: {grounded}");
-                if (grounded) _velocity.y = 0;
+                //Debug.Log($"Grounded: {grounded}");
+                if (grounded && _velocity.y < 0f) _velocity.y = 0f;
             }
             IsGrounded = grounded;
             //Debug.Log(IsGrounded);
+        }
+
+        void CheckIfHeadBonked()
+        {
+            Vector2 ceilingCheck = new(_collider.bounds.size.x, _collider.bounds.size.y / 2 + 0.02f);
+            bool bonked = Physics2D.OverlapBox((Vector2)transform.position + Vector2.up * _collider.bounds.size.y / 4, ceilingCheck, 0, _groundLayer);
+            if (IsHeadBonked != bonked)
+            {
+                Debug.Log($"Bonked: {bonked}");
+                if (bonked && _velocity.y > 0f) _velocity.y = 0;
+            }
+            IsHeadBonked = bonked;
         }
 
         void HandleSlopesHorizontal()
@@ -139,8 +178,9 @@ namespace WaWaWW
             }
             else
             {
-                Debug.Log("suck");
+                //Debug.Log("suck");
                 transform.position = hit.centroid;
+                _gotStoppedLastFrame = true;
             }
         }
     }
