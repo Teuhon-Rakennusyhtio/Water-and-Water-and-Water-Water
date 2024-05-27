@@ -9,10 +9,11 @@ namespace WaWaWW
     public class CharacterPhysics : MonoBehaviour
     {
         public float TerminalVelocity = -9;
-        public float YAcceleration = 9;
+        public float YAcceleration = 15;
         public float XAcceleration = 10;
         public float XDeceleration = 10;
         public float TargetXVelocity = 0;
+        public float YVelocity { get { return _velocity.y; } set { _velocity.Set(_velocity.x, value); } }
 
         public bool IsGrounded { private set; get; }
         Collider2D _collider;
@@ -38,7 +39,7 @@ namespace WaWaWW
         {
             float xDelta = TargetXVelocity > _velocity.x ? XAcceleration : XDeceleration;
             float x = Mathf.MoveTowards(_velocity.x, TargetXVelocity, xDelta * Time.deltaTime);
-            float y = IsGrounded ? 0 : Mathf.MoveTowards(_velocity.y, TerminalVelocity, YAcceleration * Time.deltaTime);
+            float y = IsGrounded ? Mathf.Max(_velocity.y, 0) : Mathf.MoveTowards(_velocity.y, TerminalVelocity, YAcceleration * Time.deltaTime);
             _velocity = new(x, y);
             //Debug.Log(_velocity);
         }
@@ -48,7 +49,7 @@ namespace WaWaWW
 
             CheckIfGrounded();
 
-            if (IsGrounded)
+            if (IsGrounded && _velocity.y <= 0)
             {
                 HandleSlopesHorizontal();
             }
@@ -57,7 +58,7 @@ namespace WaWaWW
                 Vector2 lastPosition = transform.position;
                 Vector2 direction = _velocity.normalized;
                 float distance = _velocity.magnitude * Time.deltaTime;
-                RaycastHit2D hit = Physics2D.BoxCast(lastPosition, _collider.bounds.size, 0, direction, distance, LayerMask.GetMask("Ground"));
+                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * 0.01f, _collider.bounds.size, 0, direction, distance, LayerMask.GetMask("Ground"));
                 if (!hit)
                 {
                     transform.position += (Vector3)_velocity * Time.deltaTime;
@@ -75,7 +76,10 @@ namespace WaWaWW
             Vector2 groundCheck = new(_collider.bounds.size.x, _collider.bounds.size.y / 2 + 0.01f);
             bool grounded = Physics2D.OverlapBox((Vector2)transform.position - Vector2.up * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
             if (IsGrounded != grounded)
+            {
                 Debug.Log($"Grounded: {grounded}");
+                if (grounded) _velocity.y = 0;
+            }
             IsGrounded = grounded;
             //Debug.Log(IsGrounded);
         }
