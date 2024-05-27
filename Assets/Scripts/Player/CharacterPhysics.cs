@@ -58,13 +58,15 @@ namespace WaWaWW
                 Vector2 lastPosition = transform.position;
                 Vector2 direction = _velocity.normalized;
                 float distance = _velocity.magnitude * Time.deltaTime;
-                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * 0.01f, _collider.bounds.size, 0, direction, distance, LayerMask.GetMask("Ground"));
+                float groundedOffset = IsGrounded ? 0.01f : 0f;
+                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * groundedOffset, _collider.bounds.size, 0, direction, distance, LayerMask.GetMask("Ground"));
                 if (!hit)
                 {
                     transform.position += (Vector3)_velocity * Time.deltaTime;
                 }
                 else
                 {
+                    Debug.Log("yes");
                     transform.position = hit.centroid;
                     //HandleSlopesHorizontal();
                 }
