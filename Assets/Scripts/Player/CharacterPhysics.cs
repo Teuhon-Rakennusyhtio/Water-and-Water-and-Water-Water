@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements.Experimental;
 
 namespace WaWaWW
 {
@@ -21,12 +20,13 @@ namespace WaWaWW
         Vector2 _velocity;
         Vector2 _lastGoodPosition;
         LayerMask _groundLayer;
+        int _horizontalFixLimit = 0;
         bool _gotStoppedLastFrame;
 
         // Start is called before the first frame update
         void Start()
         {
-            //Application.targetFrameRate = 5;
+            //Application.targetFrameRate = 24;
             _groundLayer = LayerMask.GetMask("Ground");
             _collider = GetComponent<Collider2D>();
         }
@@ -50,8 +50,13 @@ namespace WaWaWW
         void CalculateGravity()
         {
             Debug.Log(_velocity);
+
+            NudgeToBetterGoUp();
+
             CheckIfGrounded();
             CheckIfHeadBonked();
+
+            HandleSideCollisions();
             
             if (IsGrounded && !IsHeadBonked && _velocity.y <= 0)
             {
@@ -81,17 +86,21 @@ namespace WaWaWW
                 else
                 {
                     //Debug.Log("yes");
-                    transform.position = hit.centroid - direction * offset * 2;
+                    transform.position = hit.centroid - direction * offset * 2f;
                     _gotStoppedLastFrame = true;
                     //HandleSlopesHorizontal();
                 }
             }
 
+            HandleSideCollisions(_gotStoppedLastFrame);
+
             CheckIfGrounded();
             CheckIfHeadBonked();
+            
             if (IsGrounded && IsHeadBonked)
             {
                 transform.position = _lastGoodPosition;
+                Debug.Log("fail");
             }
             else if (!_gotStoppedLastFrame)
             {
@@ -100,10 +109,46 @@ namespace WaWaWW
             _gotStoppedLastFrame = false;
         }
 
+        void NudgeToBetterGoUp()
+        {
+            if (_velocity.y <= 0f) return;
+
+            float radius = _collider.bounds.size.x / 2 + 0.005f;
+            float offset = 0.09f;
+            float rayLength = _velocity.y * Time.deltaTime * 20;
+            Vector2 colliderTop = transform.position + Vector3.up * _collider.bounds.size.y / 2;
+            if (Physics2D.Raycast(colliderTop + Vector2.right * radius, Vector2.up, rayLength / 2, _groundLayer) &&
+                !Physics2D.Raycast(colliderTop + Vector2.right * (radius - offset), Vector2.up, rayLength, _groundLayer))
+            {
+                transform.position += Vector3.left * offset;
+            }
+            if (Physics2D.Raycast(colliderTop + Vector2.left * radius, Vector2.up, rayLength / 2, _groundLayer) &&
+                !Physics2D.Raycast(colliderTop + Vector2.left * (radius - offset), Vector2.up, rayLength, _groundLayer))
+            {
+                transform.position += Vector3.right * offset;
+            }
+        }
+
+        void HandleSideCollisions(bool fixMe = false)
+        {
+            Vector2 groundCheck = new(_collider.bounds.size.x / 2 + 0.02f, _collider.bounds.size.y - 0.06f);
+            Collider2D leftHit = Physics2D.OverlapBox((Vector2)transform.position + Vector2.left * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
+            Collider2D rightHit = Physics2D.OverlapBox((Vector2)transform.position + Vector2.right * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
+            if (leftHit)
+            {
+                _velocity.x = Mathf.Max(0f, _velocity.x);
+                if (fixMe) transform.position += Vector3.right * 0.0105f;
+            }
+            else if (rightHit)
+            {
+                _velocity.x = Mathf.Min(0f, _velocity.x);
+                if (fixMe) transform.position += Vector3.left * 0.0105f;
+            }
+        }
+
         void CheckIfGrounded()
         {
-            Vector2 groundCheck = new(_collider.bounds.size.x, _collider.bounds.size.y / 2 + 0.01f);
-            bool grounded = Physics2D.OverlapBox((Vector2)transform.position - Vector2.up * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
+            bool grounded = CheckForGround();
             if (IsGrounded != grounded)
             {
                 //Debug.Log($"Grounded: {grounded}");
@@ -111,6 +156,12 @@ namespace WaWaWW
             }
             IsGrounded = grounded;
             //Debug.Log(IsGrounded);
+        }
+
+        bool CheckForGround()
+        {
+            Vector2 groundCheck = new(_collider.bounds.size.x, _collider.bounds.size.y / 2 + 0.01f);
+            return Physics2D.OverlapBox((Vector2)transform.position - Vector2.up * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
         }
 
         void CheckIfHeadBonked()
@@ -125,11 +176,14 @@ namespace WaWaWW
             IsHeadBonked = bonked;
         }
 
-        void HandleSlopesHorizontal()
+        Vector2 debug, debug2;
+        void HandleSlopesHorizontal(float precision = 1f)
         {
+            Debug.DrawRay(debug, Vector2.up, Color.magenta);
+            Debug.DrawRay(debug2, Vector2.up, Color.cyan);
             Vector2 lastPosition = (Vector2)transform.position + Vector2.up * 0.001f;
-            float distance = _velocity.x * Time.deltaTime;
-            float rayLength = _collider.bounds.size.y / 2 + 0.02f;
+            float distance = _velocity.x * Time.deltaTime * precision;
+            float rayLength = _collider.bounds.size.y / 2 + 0.03f;
 
             float castVerticalDirection = _velocity.y > 0 ? 1 : -1;
             float castHorizontalDirection = _velocity.x > 0 ? 1 : -1;
@@ -148,9 +202,9 @@ namespace WaWaWW
             }
             else
             {
-                castOrigin = new(transform.position.x + (_collider.bounds.size.x / 2 + 0.01f) * -castHorizontalDirection, transform.position.y);
-                hit = Physics2D.Raycast(castOrigin, direction, rayLength, _groundLayer);
-                Debug.DrawRay(castOrigin, direction * rayLength, Color.red);
+                castOrigin = new(transform.position.x + (_collider.bounds.size.x / 2 - 0.01f) * -castHorizontalDirection, transform.position.y);
+                hit = Physics2D.Raycast(castOrigin, direction, rayLength + 0.25f, _groundLayer);
+                Debug.DrawRay(castOrigin, direction * (rayLength + 0.25f), Color.red);
                 if (hit)
                     normal = hit.normal;
             }
@@ -170,16 +224,42 @@ namespace WaWaWW
 
             Debug.DrawRay(transform.position, perpendicular, Color.blue);
 
-            hit = Physics2D.BoxCast(lastPosition, _collider.bounds.size * 0.999f, 0, perpendicular, distance, _groundLayer);
+            hit = Physics2D.BoxCast(lastPosition, (Vector2)_collider.bounds.size - Vector2.one * 0.005f, 0, perpendicular, distance, _groundLayer);
 
             if (!hit)
             {
                 transform.position += (Vector3)perpendicular * distance;
+                Vector3 oldPosition = transform.position;
+                for (int i = 0; i < 10; i++)
+                {
+                    if (i == 9) transform.position = oldPosition;
+                    if (!CheckForGround())
+                    {
+                        transform.position -= (Vector3)perpendicular * distance * 0.1f;
+                    }
+                    else
+                    {
+                        i = 10;
+                    }
+                }
+                _horizontalFixLimit = 0;
             }
             else
             {
-                //Debug.Log("suck");
-                transform.position = hit.centroid;
+                Debug.Log("suck");
+                debug = hit.point;
+                debug2 = hit.centroid - perpendicular * castHorizontalDirection * 0.01f;
+                //transform.position = hit.centroid - perpendicular * castHorizontalDirection * 0.005f;
+                _horizontalFixLimit++;
+                if (_horizontalFixLimit < 30)
+                {
+                    transform.position += Vector3.up * 0.001f;
+                    HandleSlopesHorizontal(precision / 2);
+                }
+                else
+                {
+                    transform.position = hit.centroid - perpendicular * castHorizontalDirection * 0.005f;
+                }
                 _gotStoppedLastFrame = true;
             }
         }
