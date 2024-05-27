@@ -15,7 +15,6 @@ namespace WaWaWW
 
         void Update()
         {
-
             Vector3 playerPosition = new Vector3(playerCharacter.transform.position.x, playerCharacter.transform.position.y, -10);
             journeyLength = Vector2.Distance(mainCamera.gameObject.transform.position, playerCharacter.transform.position);
             if (journeyLength > .2)
