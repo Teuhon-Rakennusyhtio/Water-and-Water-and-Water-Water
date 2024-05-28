@@ -64,9 +64,12 @@ namespace WaWaWW
 
         void HandleAnimations()
         {
+            Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
             _animator.SetBool("IsGrounded", _grounded > 0f);
             _animator.SetFloat("UpDown", _physics.YVelocity);
-            _animator.SetBool("IsMoving", Mathf.Abs(_inputs.Inputs.Directional.ReadValue<Vector2>().x) > 0.01f);
+            _animator.SetBool("IsMoving", Mathf.Abs(input.x) > 0.01f);
+            float speed = (input.x > 0f && _physics.XVelocity > 0f) || (input.x < 0f && _physics.XVelocity < 0f) ? Mathf.Max(0.1f, _physics.XVelocity) : 0.1f;
+            _animator.SetFloat("MoveSpeed", speed);
         }
     }
 }

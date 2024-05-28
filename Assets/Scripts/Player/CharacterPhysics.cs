@@ -13,6 +13,7 @@ namespace WaWaWW
         public float XDeceleration = 10;
         public float TargetXVelocity = 0;
         public float YVelocity { get { return _velocity.y; } set { _velocity.Set(_velocity.x, value); } }
+        public float XVelocity { get { return _velocity.x; } set { _velocity.Set(value, _velocity.x); } }
 
         public bool IsGrounded { private set; get; }
         public bool IsHeadBonked { private set; get; }
