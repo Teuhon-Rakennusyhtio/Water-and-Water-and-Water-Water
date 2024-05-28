@@ -167,7 +167,6 @@ Transform:
   m_Children:
   - {fileID: 2023791883}
   - {fileID: 1218766770}
-  - {fileID: 780136552}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
