@@ -7,7 +7,11 @@ namespace WaWaWW
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] CharacterPhysics _physics;
+        [SerializeField] Animator _animator;
+        [SerializeField] Transform _spriteTransform;
         Input _inputs;
+        float _grounded = 0f, _groundedCooldown = 0f;
+        bool _direction = true;
 
         void OnEnable()
         {
@@ -24,12 +28,45 @@ namespace WaWaWW
         // Update is called once per frame
         void Update()
         {
-            _physics.TargetXVelocity = _inputs.Inputs.Directional.ReadValue<Vector2>().x * 5;
+            if (_grounded > 0f)
+            {
+                _grounded -= Time.deltaTime;
+            }
+            if (_groundedCooldown > 0f)
+            {
+                _groundedCooldown -= Time.deltaTime;
+            }
+            if (_physics.IsGrounded && _groundedCooldown <= 0f)
+            {
+                _grounded = 0.2f;
+            }
+
+
+            Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
+
+            _physics.TargetXVelocity = input.x * 5;
+            if (Mathf.Abs(input.x) > 0.01f)
+            {
+                _spriteTransform.localScale = new(input.x > 0 ? 1 : -1, 1, 1);
+            }
 
             if (_inputs.Inputs.Jump.triggered)
             {
                 _physics.YVelocity = 10;
+                _grounded = 0f;
+                _groundedCooldown = 0.2f;
             }
+
+            
+
+            HandleAnimations();
+        }
+
+        void HandleAnimations()
+        {
+            _animator.SetBool("IsGrounded", _grounded > 0f);
+            _animator.SetFloat("UpDown", _physics.YVelocity);
+            _animator.SetBool("IsMoving", Mathf.Abs(_inputs.Inputs.Directional.ReadValue<Vector2>().x) > 0.01f);
         }
     }
 }

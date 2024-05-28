@@ -1288,6 +1288,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _physics: {fileID: 1685710083}
+  _animator: {fileID: 1144390990}
+  _spriteTransform: {fileID: 1144390988}
 --- !u!114 &1685710083
 MonoBehaviour:
   m_ObjectHideFlags: 0
