@@ -113,7 +113,7 @@ namespace WaWaWW
                 }
                 Debug.Log("fail");
             }
-            else if (!_gotStoppedLastFrame && !CheckIfInsideGround(0.01f))
+            else if (!_gotStoppedLastFrame && !CheckIfInsideGround(-0.005f))
             {
                 _lastGoodPosition = transform.position;
             }
@@ -208,18 +208,18 @@ namespace WaWaWW
             {
                 Debug.Log($"Bonked: {bonked}");
                 if (bonked && _velocity.y > 0f) _velocity.y = 0;
-                for (int i = 0; i < 1000; i++)
+                for (int i = 0; i < 2000; i++)
                 {
-                    if (i == 999)
+                    if (i == 1999)
                     {
                         Debug.Log("You can (not) unbonk");
                     }
 
-                    transform.position += Vector3.down * 0.001f;
+                    transform.position += Vector3.down * 0.005f;
                     
                     if (!CheckIfInsideGround(0.015f))
                     {
-                        i = 1000;
+                        i = 2000;
                     }
                     
                 }
