@@ -19,6 +19,7 @@ namespace WaWaWW
         Collider2D _collider;
         Vector2 _velocity;
         Vector2 _lastGoodPosition;
+        Vector2 _lastPosition;
         LayerMask _groundLayer;
         int _horizontalFixLimit = 0;
         bool _gotStoppedLastFrame;
@@ -26,7 +27,7 @@ namespace WaWaWW
         // Start is called before the first frame update
         void Start()
         {
-            //Application.targetFrameRate = 24;
+            //Application.targetFrameRate = 5;
             _groundLayer = LayerMask.GetMask("Ground");
             _collider = GetComponent<Collider2D>();
         }
@@ -49,6 +50,7 @@ namespace WaWaWW
 
         void CalculateGravity()
         {
+            _lastPosition = transform.position;
             //Debug.Log(_velocity);
             //_velocity.y = 100;
 
@@ -161,8 +163,8 @@ namespace WaWaWW
                 _velocity.x = Mathf.Max(0f, _velocity.x);
                 if (fixMe)
                 {
-                    float offset = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.08f;
-                    debug3 = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
+                    float offset = leftHit.ClosestPoint((Vector3)_lastPosition + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.08f;
+                    debug3 = leftHit.ClosestPoint((Vector3)_lastPosition + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
                 }
             }
