@@ -9,9 +9,9 @@ namespace WaWaWW
         [SerializeField] CharacterPhysics _physics;
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
+        [SerializeField] float _speed = 5;
         Input _inputs;
         float _grounded = 0f, _groundedCooldown = 0f;
-        bool _direction = true;
 
         void OnEnable()
         {
@@ -44,7 +44,7 @@ namespace WaWaWW
 
             Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
 
-            _physics.TargetXVelocity = input.x * 5;
+            _physics.TargetXVelocity = input.x * _speed;
             if (Mathf.Abs(input.x) > 0.01f)
             {
                 _spriteTransform.localScale = new(input.x > 0 ? 1 : -1, 1, 1);
@@ -68,7 +68,8 @@ namespace WaWaWW
             _animator.SetBool("IsGrounded", _grounded > 0f);
             _animator.SetFloat("UpDown", _physics.YVelocity);
             _animator.SetBool("IsMoving", Mathf.Abs(input.x) > 0.01f);
-            float speed = (input.x > 0f && _physics.XVelocity > 0f) || (input.x < 0f && _physics.XVelocity < 0f) ? Mathf.Max(0.1f, Mathf.Abs(_physics.XVelocity)) : 0.1f;
+            float speedMagnitude = Mathf.Abs(_physics.XVelocity) / _speed;
+            float speed = (input.x > 0f && _physics.XVelocity > 0f) || (input.x < 0f && _physics.XVelocity < 0f) ? Mathf.Max(0.1f, speedMagnitude) : 0.1f;
             _animator.SetFloat("MoveSpeed", speed);
         }
     }
