@@ -208,6 +208,10 @@ namespace WaWaWW
             {
                 Debug.Log($"Bonked: {bonked}");
                 if (bonked && _velocity.y > 0f) _velocity.y = 0;
+            }
+
+            if (bonked)
+            {
                 for (int i = 0; i < 2000; i++)
                 {
                     if (i == 1999)
