@@ -20,6 +20,7 @@ namespace WaWaWW
         Vector2 _velocity;
         Vector2 _lastGoodPosition;
         Vector2 _lastPosition;
+        Vector2 _oldPerpendicular;
         LayerMask _groundLayer;
         int _horizontalFixLimit = 0;
         bool _gotStoppedLastFrame;
@@ -240,7 +241,7 @@ namespace WaWaWW
         {
             Debug.DrawRay(debug, Vector2.up, Color.magenta);
             Debug.DrawRay(debug2, Vector2.up, Color.cyan);
-            Vector2 lastPosition = (Vector2)transform.position + Vector2.up * 0.001f;
+            Vector2 lastPosition = (Vector2)transform.position + Vector2.up * 0.0005f;
             float distance = _velocity.x * Time.deltaTime * precision;
             float rayLength = _collider.bounds.size.y / 2 + 0.03f;
 
@@ -282,13 +283,17 @@ namespace WaWaWW
             Vector2 perpendicular = -Vector2.Perpendicular(normal);
 
             Debug.DrawRay(transform.position, perpendicular, Color.blue);
+            Debug.DrawRay(transform.position, _oldPerpendicular, Color.green);
 
-            hit = Physics2D.BoxCast(lastPosition, (Vector2)_collider.bounds.size - Vector2.one * 0.0025f, 0, perpendicular, distance, _groundLayer);
+            hit = Physics2D.BoxCast(lastPosition, (Vector2)_collider.bounds.size - Vector2.one * 0.005f, 0, perpendicular, distance, _groundLayer);
+
+            Vector3 oldPosition;
 
             if (!hit)
             {
                 transform.position += (Vector3)perpendicular * distance;
-                Vector3 oldPosition = transform.position;
+                oldPosition = transform.position;
+                _oldPerpendicular = perpendicular;
                 for (int i = 0; i < 10; i++)
                 {
                     if (i == 9) transform.position = oldPosition;
@@ -302,18 +307,59 @@ namespace WaWaWW
                     }
                 }
                 _horizontalFixLimit = 0;
-                if (precision != 1f)
-                {
-                    HandleSlopesHorizontal();
-                }
             }
             else
             {
-                Debug.Log("suck");
-                debug = hit.point;
-                debug2 = hit.centroid - perpendicular * castHorizontalDirection * 0.01f;
+                //Debug.Log("suck");
+                //debug = hit.point;
+                //debug2 = hit.centroid - perpendicular * castHorizontalDirection * 0.01f;
                 //transform.position = hit.centroid - perpendicular * castHorizontalDirection * 0.005f;
-                _horizontalFixLimit++;
+                
+                hit = Physics2D.Raycast(castOrigin - Vector2.right * castHorizontalDirection * 0.01f, direction, rayLength, _groundLayer);
+
+
+                perpendicular = -Vector2.Perpendicular(hit.normal);
+
+                hit = Physics2D.BoxCast(lastPosition, (Vector2)_collider.bounds.size - Vector2.one * 0.005f, 0, perpendicular, distance, _groundLayer);
+
+                if (hit)
+                {
+                    perpendicular = Vector2.right;
+                }
+
+                transform.position += (Vector3)perpendicular * distance;
+
+                oldPosition = transform.position;
+                for (int i = 0; i < 10; i++)
+                {
+                    if (i == 9) transform.position = oldPosition;
+                    if (!CheckForGround())
+                    {
+                        transform.position -= 0.1f * distance * (Vector3)perpendicular;
+                    }
+                    else
+                    {
+                        i = 10;
+                    }
+                }
+                _horizontalFixLimit = 0;
+
+                /*for (int i = 0; i < 2000; i++)
+                {
+                    if (i == 1999)
+                    {
+                        Debug.Log("No hope");
+                    }
+
+                    transform.position += 0.001f * castHorizontalDirection * (Vector3)_oldPerpendicular;
+                    if (CheckIfInsideGround(-0.01f))
+                    {
+                        Debug.Log("ok");
+                        transform.position -= 0.001f * castHorizontalDirection * (Vector3)_oldPerpendicular;
+                        i = 2000;
+                    }
+                }*/
+                /*_horizontalFixLimit++;
                 if (_horizontalFixLimit < 30)
                 {
                     transform.position += Vector3.up * 0.001f;
@@ -323,7 +369,7 @@ namespace WaWaWW
                 else
                 {
                     transform.position = hit.centroid - perpendicular * castHorizontalDirection * 0.005f;
-                }
+                }*/
                 _gotStoppedLastFrame = true;
             }
         }
