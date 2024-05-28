@@ -273,8 +273,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.25
-    height: 0.44444445
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -677,7 +677,7 @@ GameObject:
   - component: {fileID: 952081284}
   - component: {fileID: 952081283}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: Dash Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
