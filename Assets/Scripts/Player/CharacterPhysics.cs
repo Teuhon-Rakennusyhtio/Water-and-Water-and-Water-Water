@@ -28,7 +28,7 @@ namespace WaWaWW
         // Start is called before the first frame update
         void Start()
         {
-            //Application.targetFrameRate = 5;
+            //Application.targetFrameRate = 25;
             _groundLayer = LayerMask.GetMask("Ground");
             _collider = GetComponent<Collider2D>();
         }
@@ -101,10 +101,15 @@ namespace WaWaWW
 
             CheckIfHeadBonked();
 
-            HandleSideCollisions(_gotStoppedLastFrame);
+            HandleSideCollisions(true);
 
             CheckIfGrounded();
             CheckIfHeadBonked();
+
+            if (CheckIfInsideGround(-0.02f))
+            {
+                transform.position += Vector3.up * 0.01f;
+            }
             
             if (IsGrounded && IsHeadBonked)
             {
@@ -164,8 +169,8 @@ namespace WaWaWW
                 _velocity.x = Mathf.Max(0f, _velocity.x);
                 if (fixMe)
                 {
-                    float offset = leftHit.ClosestPoint((Vector3)_lastPosition + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.08f;
-                    debug3 = leftHit.ClosestPoint((Vector3)_lastPosition + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
+                    float offset = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.04f;
+                    debug3 = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
                 }
             }
@@ -176,7 +181,7 @@ namespace WaWaWW
                 //if (fixMe) transform.position += Vector3.left * 0.0105f;
                 if (fixMe)
                 {
-                    float offset = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x - _collider.bounds.size.x / 2 - 0.08f;
+                    float offset = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x - _collider.bounds.size.x / 2 - 0.04f;
                     debug3 = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
                 }
@@ -204,6 +209,7 @@ namespace WaWaWW
         void CheckIfHeadBonked()
         {
             Vector2 ceilingCheck = new(_collider.bounds.size.x - 0.02f, _collider.bounds.size.y / 2 + 0.02f);
+            Vector3 startPosition = transform.position;
             bool bonked = Physics2D.OverlapBox((Vector2)transform.position + Vector2.up * _collider.bounds.size.y / 4, ceilingCheck, 0, _groundLayer);
             if (IsHeadBonked != bonked)
             {
@@ -230,6 +236,21 @@ namespace WaWaWW
                 }
                 if (Vector2.Distance(transform.position, _lastPosition) > 1)
                 {
+                    Vector3 direction = ((Vector3)_lastPosition - startPosition).normalized;
+                    transform.position = startPosition;
+                    for (int i = 0; i < 2000; i++)
+                    {
+                        if (!CheckIfInsideGround())
+                        {
+                            i = 2000;
+                        }
+                        else
+                        {
+                            transform.position += direction * 0.005f;
+                        }
+                    }
+                    Debug.Log(direction);
+                    Debug.DrawRay(transform.position, direction, Color.black);
                     transform.position = _lastPosition;
                 }
             }
@@ -294,16 +315,16 @@ namespace WaWaWW
                 transform.position += (Vector3)perpendicular * distance;
                 oldPosition = transform.position;
                 _oldPerpendicular = perpendicular;
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < 400; i++)
                 {
-                    if (i == 9) transform.position = oldPosition;
+                    if (i == 399) transform.position = oldPosition;
                     if (!CheckForGround())
                     {
-                        transform.position -= (Vector3)perpendicular * distance * 0.1f;
+                        transform.position -= (Vector3)perpendicular * distance * 0.0025f;
                     }
                     else
                     {
-                        i = 10;
+                        i = 400;
                     }
                 }
                 _horizontalFixLimit = 0;
@@ -330,46 +351,25 @@ namespace WaWaWW
                 transform.position += (Vector3)perpendicular * distance;
 
                 oldPosition = transform.position;
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < 400; i++)
                 {
-                    if (i == 9) transform.position = oldPosition;
+                    if (i == 399) transform.position = oldPosition;
                     if (!CheckForGround())
                     {
-                        transform.position -= 0.1f * distance * (Vector3)perpendicular;
+                        transform.position -= 0.0025f * distance * (Vector3)perpendicular;
                     }
                     else
                     {
-                        i = 10;
+                        i = 400;
                     }
                 }
                 _horizontalFixLimit = 0;
 
-                /*for (int i = 0; i < 2000; i++)
+                if (Mathf.Abs(perpendicular.y) > 0.2f && CheckIfInsideGround(-0.005f))
                 {
-                    if (i == 1999)
-                    {
-                        Debug.Log("No hope");
-                    }
-
-                    transform.position += 0.001f * castHorizontalDirection * (Vector3)_oldPerpendicular;
-                    if (CheckIfInsideGround(-0.01f))
-                    {
-                        Debug.Log("ok");
-                        transform.position -= 0.001f * castHorizontalDirection * (Vector3)_oldPerpendicular;
-                        i = 2000;
-                    }
-                }*/
-                /*_horizontalFixLimit++;
-                if (_horizontalFixLimit < 30)
-                {
-                    transform.position += Vector3.up * 0.001f;
-                    HandleSideCollisions();
-                    HandleSlopesHorizontal(precision / 2);
+                    transform.position += Vector3.up * 0.01f;
                 }
-                else
-                {
-                    transform.position = hit.centroid - perpendicular * castHorizontalDirection * 0.005f;
-                }*/
+
                 _gotStoppedLastFrame = true;
             }
         }
