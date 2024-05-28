@@ -10,12 +10,15 @@ namespace WaWaWW
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
         [SerializeField] float _speed = 5;
+        [Header("Particles")]
+        [SerializeField] ParticleSystem _partJump;
+        [SerializeField] ParticleSystem _partDash;
         Input _inputs;
         float _grounded = 0f, _groundedCooldown = 0f;
 
         void OnEnable()
         {
-            if(_inputs == null)
+            if (_inputs == null)
                 _inputs = new();
             _inputs.Inputs.Enable();
         }
@@ -52,12 +55,14 @@ namespace WaWaWW
 
             if (_inputs.Inputs.Jump.triggered)
             {
+                if (_physics.IsGrounded)
+                    _partJump.Play();
                 _physics.YVelocity = 10;
                 _grounded = 0f;
                 _groundedCooldown = 0.2f;
             }
 
-            
+
 
             HandleAnimations();
         }
