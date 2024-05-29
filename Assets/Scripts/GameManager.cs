@@ -14,7 +14,7 @@ namespace WaWaWW
                 throw new System.ApplicationException("There can ever be only one GameManager! Something is very wrong...");
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            _dataWriter.WriteToFile(9999f, "Jonne3V", 0);
+            _dataWriter.WriteToFile(new GameData(1f, "What am I doing", 1));
             _dataWriter.PrintFile();
         }
 
