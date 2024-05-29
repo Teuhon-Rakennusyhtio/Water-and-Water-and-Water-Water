@@ -86,7 +86,7 @@ namespace WaWaWW
                     offset = -0.01f;
                 }
 
-                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + direction * offset, _collider.bounds.size, 0, direction, distance, _groundLayer);
+                RaycastHit2D hit = Physics2D.BoxCast(lastPosition + Vector2.one * 0.02f, _collider.bounds.size, 0, direction, distance, _groundLayer);
                 if (!hit)
                 {
                     transform.position += (Vector3)_velocity * Time.deltaTime;
@@ -94,7 +94,29 @@ namespace WaWaWW
                 else
                 {
                     //Debug.Log("yes");
-                    transform.position = hit.centroid - direction * offset * 2f;
+                    transform.position = hit.centroid;
+                    Vector3 backVector = (transform.position - (Vector3)lastPosition).normalized;
+                    Debug.DrawRay(transform.position, backVector, Color.black);
+                    /*for (int i = 0; i < 3000; i++)
+                    {
+                        if (!CheckIfInsideGround(0.02f))
+                        {
+                            i = 3000;
+                            Debug.Log(transform.position);
+                        }
+                        else
+                        {
+                            transform.position -= backVector * 0.005f;
+                            //transform.position = Vector3.MoveTowards(transform.position, lastPosition, 0.005f);
+                        }
+
+                        if (i == 2999)
+                        {
+                            Debug.Log("ug");
+                        }
+                    }*/
+                    HandleSideCollisions(true);
+                    //transform.position = hit.centroid - direction * offset * 2f;
                     _gotStoppedLastFrame = true;
                     //HandleSlopesHorizontal();
                 }
@@ -161,7 +183,7 @@ namespace WaWaWW
         {
             Debug.DrawRay(debug3, Vector2.up, Color.red);
             float direction = IsHeadBonked ? 1 : -1;
-            Vector2 groundCheck = new(_collider.bounds.size.x / 2 + 0.1f, _collider.bounds.size.y - 0.3f);
+            Vector2 groundCheck = new(_collider.bounds.size.x / 2 + 0.3f, _collider.bounds.size.y - 0.4f);
             Collider2D leftHit = Physics2D.OverlapBox((Vector2)transform.position + Vector2.left * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
             Collider2D rightHit = Physics2D.OverlapBox((Vector2)transform.position + Vector2.right * _collider.bounds.size.y / 4, groundCheck, 0, _groundLayer);
             if (leftHit)
@@ -170,7 +192,7 @@ namespace WaWaWW
                 _velocity.x = Mathf.Max(0f, _velocity.x);
                 if (fixMe)
                 {
-                    float offset = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.04f;
+                    float offset = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x + _collider.bounds.size.x / 2 + 0.05f;
                     debug3 = leftHit.ClosestPoint(transform.position + Vector3.left * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
                 }
@@ -182,7 +204,7 @@ namespace WaWaWW
                 //if (fixMe) transform.position += Vector3.left * 0.0105f;
                 if (fixMe)
                 {
-                    float offset = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x - _collider.bounds.size.x / 2 - 0.04f;
+                    float offset = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x - _collider.bounds.size.x / 2 - 0.05f;
                     debug3 = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
                 }
@@ -209,6 +231,7 @@ namespace WaWaWW
 
         void CheckIfHeadBonked()
         {
+            //if (_velocity.y <= -0.05f) return;
             Vector2 ceilingCheck = new(_collider.bounds.size.x - 0.02f, _collider.bounds.size.y / 2 + 0.02f);
             Vector3 startPosition = transform.position;
             bool bonked = Physics2D.OverlapBox((Vector2)transform.position + Vector2.up * _collider.bounds.size.y / 4, ceilingCheck, 0, _groundLayer);
