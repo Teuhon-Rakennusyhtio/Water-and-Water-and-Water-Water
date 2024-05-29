@@ -10,6 +10,7 @@ namespace WaWaWW
         [SerializeField] Transform _indicatorBase, _indicatorPointer;
         [SerializeField] CharacterPhysics _physics;
         [SerializeField] float _dashMagnitude = 1;
+        [SerializeField] ParticleSystem _partDash;
         LayerMask _dashableLayer;
         CircleCollider2D _dashRadius;
         Vector2 _dashDirection;
@@ -26,6 +27,9 @@ namespace WaWaWW
             if (!_canDash) return;
             _physics.XVelocity = _dashDirection.x * _dashMagnitude;
             _physics.YVelocity = _dashDirection.y * _dashMagnitude;
+            float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
+            _partDash.transform.localEulerAngles = new Vector3(0, 0, angle);
+            _partDash.Play();
         }
 
         // Update is called once per frame

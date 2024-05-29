@@ -15,7 +15,6 @@ namespace WaWaWW
         [SerializeField] float _jumpHeight = 10;
         [Header("Particles")]
         [SerializeField] ParticleSystem _partJump;
-        [SerializeField] ParticleSystem _partDash;
         Input _inputs;
         float _grounded = 0f, _groundedCooldown = 0f;
 

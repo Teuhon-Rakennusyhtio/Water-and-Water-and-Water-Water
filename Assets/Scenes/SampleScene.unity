@@ -5873,6 +5873,7 @@ MonoBehaviour:
   _indicatorPointer: {fileID: 1459524059}
   _physics: {fileID: 1685710083}
   _dashMagnitude: 20
+  _partDash: {fileID: 952081284}
 --- !u!1 &1006098881
 GameObject:
   m_ObjectHideFlags: 0
@@ -11984,7 +11985,6 @@ MonoBehaviour:
   _speed: 6
   _jumpHeight: 14
   _partJump: {fileID: 1302759551}
-  _partDash: {fileID: 952081284}
 --- !u!114 &1685710083
 MonoBehaviour:
   m_ObjectHideFlags: 0
