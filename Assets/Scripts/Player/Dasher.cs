@@ -23,6 +23,7 @@ namespace WaWaWW
             Collider2D[] dashables = Physics2D.OverlapCircleAll(transform.position, _dashRadius.radius, _dashableLayer);
             if (dashables.Length > 0)
             {
+                _indicatorBase.localScale = Vector3.one;
                 Vector2 usedDashable;
                 float distance = 999;
                 foreach (var dashable in dashables)
@@ -37,6 +38,10 @@ namespace WaWaWW
                 }
 
                 
+            }
+            else
+            {
+                _indicatorBase.localScale = Vector3.zero;
             }
         }
     }
