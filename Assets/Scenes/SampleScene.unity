@@ -273,8 +273,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 0.33333334
+    height: 0.44444445
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -11667,6 +11667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _dataWriter: {fileID: 1998870021}
+  _timer: {fileID: 1998870023}
 --- !u!114 &1998870023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11679,7 +11680,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66e686890d55f3f40bb36c23f24f31d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  time: 0
 --- !u!1 &2023791882
 GameObject:
   m_ObjectHideFlags: 0
