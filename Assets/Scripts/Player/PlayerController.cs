@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace WaWaWW
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
         [SerializeField] float _speed = 5;
+        [SerializeField] float _jumpHeight = 10;
         [Header("Particles")]
         [SerializeField] ParticleSystem _partJump;
         [SerializeField] ParticleSystem _partDash;
@@ -57,7 +59,7 @@ namespace WaWaWW
             {
                 if (_physics.IsGrounded)
                     _partJump.Play();
-                _physics.YVelocity = 10;
+                _physics.YVelocity = _jumpHeight;
                 _grounded = 0f;
                 _groundedCooldown = 0.2f;
             }
