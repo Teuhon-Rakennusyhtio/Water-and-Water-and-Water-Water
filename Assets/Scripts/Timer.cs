@@ -20,7 +20,6 @@ namespace WaWaWW
         {
             paused = !paused;
         }
-
         public void Reset()
         {
             Time = 0;
