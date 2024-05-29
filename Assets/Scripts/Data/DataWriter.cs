@@ -70,9 +70,7 @@ namespace WaWaWW
         public void PrintFile()
         {
             GameData data = LoadFile();
-            Debug.Log("data.finishTime = " + data.finishTime);
-            Debug.Log("data.name = " + data.name);
-            Debug.Log("data.score = " + data.score);
+            Debug.Log(data.ToString());
         }
 
         string StringifyJson(string fullPath)
