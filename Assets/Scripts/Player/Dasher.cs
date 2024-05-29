@@ -8,13 +8,24 @@ namespace WaWaWW
     public class Dasher : MonoBehaviour
     {
         [SerializeField] Transform _indicatorBase, _indicatorPointer;
+        [SerializeField] CharacterPhysics _physics;
+        [SerializeField] float _dashMagnitude = 1;
         LayerMask _dashableLayer;
         CircleCollider2D _dashRadius;
+        Vector2 _dashDirection;
+        bool _canDash;
         // Start is called before the first frame update
         void Start()
         {
             _dashableLayer = LayerMask.GetMask("Dashable");
             _dashRadius = GetComponent<CircleCollider2D>();
+        }
+
+        public void Dash()
+        {
+            if (!_canDash) return;
+            _physics.XVelocity = _dashDirection.x * _dashMagnitude;
+            _physics.YVelocity = _dashDirection.y * _dashMagnitude;
         }
 
         // Update is called once per frame
@@ -23,8 +34,9 @@ namespace WaWaWW
             Collider2D[] dashables = Physics2D.OverlapCircleAll(transform.position, _dashRadius.radius, _dashableLayer);
             if (dashables.Length > 0)
             {
+                _canDash = true;
                 _indicatorBase.localScale = Vector3.one;
-                Vector2 usedDashable;
+                Vector2 usedDashable = Vector2.zero;
                 float distance = 999;
                 foreach (var dashable in dashables)
                 {
@@ -36,11 +48,15 @@ namespace WaWaWW
                         usedDashable = closestPoint;
                     }
                 }
-
+                _indicatorBase.localPosition = usedDashable;
+                _dashDirection = (usedDashable - (Vector2)transform.position).normalized;
+                float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
+                _indicatorPointer.localEulerAngles = new Vector3(0, 0, angle);
                 
             }
             else
             {
+                _canDash = false;
                 _indicatorBase.localScale = Vector3.zero;
             }
         }

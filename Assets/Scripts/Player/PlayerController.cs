@@ -8,6 +8,7 @@ namespace WaWaWW
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] CharacterPhysics _physics;
+        [SerializeField] Dasher _dasher;
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
         [SerializeField] float _speed = 5;
@@ -62,6 +63,11 @@ namespace WaWaWW
                 _physics.YVelocity = _jumpHeight;
                 _grounded = 0f;
                 _groundedCooldown = 0.2f;
+            }
+
+            if (_inputs.Inputs.Dash.triggered)
+            {
+                _dasher.Dash();
             }
 
 
