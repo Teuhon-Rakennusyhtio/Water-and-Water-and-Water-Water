@@ -12,6 +12,7 @@ namespace WaWaWW
         public float XAcceleration = 10;
         public float XDeceleration = 10;
         public float TargetXVelocity = 0;
+        public float TurnSpeed = 1;
         public float YVelocity { get { return _velocity.y; } set { _velocity.Set(_velocity.x, value); } }
         public float XVelocity { get { return _velocity.x; } set { _velocity.Set(value, _velocity.x); } }
 
@@ -44,7 +45,7 @@ namespace WaWaWW
         void CalculateVelocity()
         {
             float xDelta = TargetXVelocity > _velocity.x ? XAcceleration : XDeceleration;
-            float x = Mathf.MoveTowards(_velocity.x, TargetXVelocity, xDelta * Time.deltaTime);
+            float x = Mathf.MoveTowards(_velocity.x, TargetXVelocity, xDelta * Time.deltaTime * TurnSpeed);
             float y = IsGrounded ? Mathf.Max(_velocity.y, 0) : Mathf.MoveTowards(_velocity.y, TerminalVelocity, YAcceleration * Time.deltaTime);
             _velocity = new(x, y);
             //Debug.Log(_velocity);
@@ -75,16 +76,6 @@ namespace WaWaWW
                 Vector2 lastPosition = transform.position;
                 Vector2 direction = _velocity.normalized;
                 float distance = _velocity.magnitude * Time.deltaTime;
-                float offset = 0f;
-
-                if (IsGrounded && !IsHeadBonked)
-                {
-                    offset = 0.01f;
-                }
-                else if (IsHeadBonked && !IsGrounded)
-                {
-                    offset = -0.01f;
-                }
 
                 RaycastHit2D hit = Physics2D.BoxCast(lastPosition + Vector2.one * 0.02f, _collider.bounds.size, 0, direction, distance, _groundLayer);
                 if (!hit)
