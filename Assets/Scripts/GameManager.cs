@@ -7,6 +7,7 @@ namespace WaWaWW
         public static GameManager Instance;
         public static float gameTime;
         [SerializeField] DataWriter _dataWriter;
+        [SerializeField] Timer _timer;
         public static DataWriter DataWriter { get { return Instance._dataWriter; } }
 
         void Awake()
@@ -19,14 +20,9 @@ namespace WaWaWW
             _dataWriter.PrintFile();
         }
 
-        void Update()
+        void FixedUpdate()
         {
-            gameTime += Time.deltaTime;
-            // if (gameTime > 5f)
-            // {
-            //     _dataWriter.WriteToFile(gameTime, "TestiPena", 0);
-            //     _dataWriter.PrintFile();
-            // }
+            gameTime = _timer.Time;
         }
     }
 }

@@ -1,0 +1,29 @@
+using UnityEngine;
+using UnityEngine.Scripting;
+
+namespace WaWaWW
+{
+    public class Timer : MonoBehaviour
+    {
+        public float Time {get; set;}
+        bool paused = false;
+        void Update()
+        {
+            if (!paused)
+                Time += UnityEngine.Time.deltaTime;
+            if (UnityEngine.Input.GetKeyDown(KeyCode.R))
+                Reset();
+            if (UnityEngine.Input.GetKeyDown(KeyCode.P))
+                Toggle();
+        }
+        public void Toggle()
+        {
+            paused = !paused;
+        }
+
+        public void Reset()
+        {
+            Time = 0;
+        }
+    }
+}
