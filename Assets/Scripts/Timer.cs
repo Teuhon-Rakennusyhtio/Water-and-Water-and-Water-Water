@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Scripting;
 
@@ -5,6 +6,7 @@ namespace WaWaWW
 {
     public class Timer : MonoBehaviour
     {
+        [SerializeField] TextMeshProUGUI _textMeshPro;
         public float Time {get; set;}
         bool paused = false;
         void Update()
@@ -15,6 +17,10 @@ namespace WaWaWW
                 Reset();
             if (UnityEngine.Input.GetKeyDown(KeyCode.P))
                 Toggle();
+        }
+        void FixedUpdate()
+        {
+            _textMeshPro.text = "Time: " + (int)Time;
         }
         public void Toggle()
         {
