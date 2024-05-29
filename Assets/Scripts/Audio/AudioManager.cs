@@ -5,15 +5,15 @@ using UnityEngine.Audio;
 
 namespace WaWaWW
 {
-    public enum ESfx
+    public enum GSFX
     {
         
     }
-    public enum EMusic
+    public enum GMusic
     {
 
     }
-    public enum EMixer
+    public enum GMixer
     {
         _MIXER_MASTER,
         _MIXER_MUSIC,
@@ -36,8 +36,10 @@ namespace WaWaWW
         [SerializeField] AudioClip music;
         //Other stuff
         private GameObject[] _sfxAudioPool;
+        private int _sfxAudioPoolIndex = 0;
         private int _sfxAudioPoolSize = 12;
-        private GameObject[] _musicAudioClips;
+        private GameObject[] _musicClips;
+        private int _musicClipsIndex = 0;
 
         void Awake()
         {
@@ -53,16 +55,16 @@ namespace WaWaWW
                 {
                     name = "SFX_Pool_" + i.ToString()
                 };
-                AudioSource gc = _sfxAudioPool[i].AddComponent<AudioSource>();
-                if (null != gc)
+                AudioSource aSource = _sfxAudioPool[i].AddComponent<AudioSource>();
+                if (null != aSource)
                 {
-                    gc.outputAudioMixerGroup = _SFX;
-                    gc.maxDistance = 1.5f;                        
-                    gc.minDistance = 0.1f;
-                    gc.spread = 0.5f;
-                    gc.spatialBlend = 0.5f;                       
-                    gc.rolloffMode = AudioRolloffMode.Linear;      
-                    gc.pitch = 1f;
+                    aSource.outputAudioMixerGroup = _SFX;
+                    aSource.maxDistance = 1.5f;
+                    aSource.minDistance = 0.1f;
+                    aSource.spread = 0.5f;
+                    aSource.spatialBlend = 0.5f;
+                    aSource.rolloffMode = AudioRolloffMode.Linear;      
+                    aSource.pitch = 1f;
 
                 }
 
@@ -70,7 +72,39 @@ namespace WaWaWW
                 DontDestroyOnLoad(_sfxAudioPool[i]);
 
             }
+            _musicClips = new GameObject[2];
+            for (int i = 0; i < 2; i++)
+            {
+                _musicClips[i] = new GameObject
+                {
+                    name= "Music_Clip" + i.ToString()
+                };
+                AudioSource aSource = _musicClips[i].AddComponent<AudioSource>();
+                if (null != aSource)
+                {
+                    aSource.outputAudioMixerGroup = _Music;
+                    aSource.bypassEffects = true;
+                    aSource.bypassListenerEffects = true;
+                    aSource.bypassReverbZones = true;
+                    aSource.loop = true;
+                    aSource.spatialBlend = 0.0f;
+                    aSource.rolloffMode = AudioRolloffMode.Custom;
+                    aSource.minDistance = 0.1f;
+                    aSource.maxDistance = 100000000000.0f;
+                }
+
+                DontDestroyOnLoad(_sfxAudioPool[i]);
+            }
+            _sfxAudioPoolIndex = 0;
+            _musicClipsIndex = 0;
             
+        }
+
+        //Missing switch
+        public void PlayAudio(GSFX sfx)
+        {
+            AudioSource aSFX = _sfxAudioPool[_sfxAudioPoolIndex].GetComponent<AudioSource>();
+            aSFX.Play();
         }
 
     }
