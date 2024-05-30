@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace WaWaWW
@@ -5,6 +6,7 @@ namespace WaWaWW
     public class GameManager : MonoBehaviour
     {
         public static GameManager Instance;
+        [SerializeField] AudioManager _audioManager;
         [SerializeField] DataWriter _dataWriter;
         public static DataWriter DataWriter { get { return Instance._dataWriter; } }
 
@@ -16,6 +18,14 @@ namespace WaWaWW
             DontDestroyOnLoad(gameObject);
             _dataWriter.WriteToFile(new GameData(1f, "What am I doing", 1));
             _dataWriter.PrintFile();
+        }
+
+        void Update()
+        {
+            if (UnityEngine.Input.GetKeyDown(KeyCode.P))
+                _audioManager.PlayMusic(GMusic._MUSIC_CLIP);
+            if (UnityEngine.Input.GetKeyDown(KeyCode.O))
+                _audioManager.PlayMusic(GMusic._MUSIC_CLIP_2);
         }
 
     }

@@ -240,6 +240,56 @@ Transform:
   - {fileID: 1459524059}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &206366653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 206366655}
+  - component: {fileID: 206366654}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &206366654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206366653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6dae6b6bcf52a4d92ea6ac5969504f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Master: {fileID: 24100000, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
+  _Music: {fileID: -8047543738030547676, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
+  _SFX: {fileID: -1866816556241439638, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
+  _Jump: {fileID: 0}
+  _MusicClip: {fileID: 8300000, guid: 6d8d291746ffdcd408c7c43c91df3b44, type: 3}
+  _MusicClip_2: {fileID: 8300000, guid: e66cb5499d880e54bb422da461319b88, type: 3}
+--- !u!4 &206366655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206366653}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.683064, y: -16.451178, z: -0.32302505}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &221207857
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,9 +521,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.00078125
+    x: 0
     y: 0
-    width: 0.9984375
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -15678,6 +15728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aafa165ae73e9a40bd91f7aefda65d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _audioManager: {fileID: 206366654}
   _dataWriter: {fileID: 1998870021}
 --- !u!114 &1998870023
 MonoBehaviour:
@@ -26912,6 +26963,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1998870020}
+  - {fileID: 206366655}
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 1593335776}
