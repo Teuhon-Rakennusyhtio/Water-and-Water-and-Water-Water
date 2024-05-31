@@ -18,6 +18,15 @@ namespace WaWaWW
         [SerializeField] ParticleSystem _partJump;
         Input _inputs;
         float _grounded = 0f, _groundedCooldown = 0f;
+        LayerMask _waterLayer;
+        BoxCollider2D _collider;
+        bool _inWater;
+
+        void Start()
+        {
+            _waterLayer = LayerMask.GetMask("Water");
+            _collider = GetComponent<BoxCollider2D>();
+        }
 
         void OnEnable()
         {
@@ -34,6 +43,12 @@ namespace WaWaWW
         // Update is called once per frame
         void Update()
         {
+            bool isInWaterNow = Physics2D.OverlapBox(transform.position, _collider.bounds.size, 0, _waterLayer);
+            bool waterEntered = isInWaterNow && !_inWater;
+            bool waterExited = !isInWaterNow && _inWater;
+            _inWater = isInWaterNow;
+
+
             if (_grounded > 0f)
             {
                 _grounded -= Time.deltaTime;
@@ -50,8 +65,22 @@ namespace WaWaWW
 
             Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
 
-            //_physics.TargetXVelocity = input.x * _speed;
-            _waterPhysics.TargetDirection = input;
+            _dasher.enabled = !_inWater;
+            _waterPhysics.enabled = _inWater;
+            _physics.enabled = !_inWater;
+
+            if (!_inWater)
+            {
+                _physics.TargetXVelocity = input.x * _speed;
+                if (waterExited)
+                    _physics.Velocity = _waterPhysics.Velocity;
+            }
+            else
+            {
+                _waterPhysics.TargetDirection = input;
+                if (waterEntered)
+                    _waterPhysics.Direction = _physics.Velocity.normalized;
+            }
 
 
             if (Mathf.Abs(input.x) > 0.01f)
@@ -68,7 +97,7 @@ namespace WaWaWW
                 _groundedCooldown = 0.2f;
             }
 
-            if (_inputs.Inputs.Dash.triggered)
+            if (_inputs.Inputs.Dash.triggered && !_inWater)
             {
                 _dasher.Dash();
             }

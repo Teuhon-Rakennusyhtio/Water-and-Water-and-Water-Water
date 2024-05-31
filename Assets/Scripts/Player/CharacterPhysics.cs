@@ -15,6 +15,7 @@ namespace WaWaWW
         public float TurnSpeed = 1;
         public float YVelocity { get { return _velocity.y; } set { _velocity.Set(_velocity.x, value); } }
         public float XVelocity { get { return _velocity.x; } set { _velocity.Set(value, _velocity.x); } }
+        public Vector2 Velocity { get { return _velocity; } set { _velocity = value; } }
 
         public bool IsGrounded { private set; get; }
         public bool IsHeadBonked { private set; get; }

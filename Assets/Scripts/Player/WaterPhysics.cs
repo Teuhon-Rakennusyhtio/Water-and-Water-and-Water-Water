@@ -7,6 +7,8 @@ namespace WaWaWW
     public class WaterPhysics : MonoBehaviour
     {
         public Vector2 TargetDirection;
+        public Vector2 Direction { get { return _direction; } set { _direction = value.normalized; } }
+        public Vector2 Velocity { get { return _direction * _swimSpeed; } }
         [SerializeField] float _turnSpeed = 200;
         [SerializeField] float _swimSpeed = 10;
         Vector2 _direction;
