@@ -61,6 +61,7 @@ namespace WaWaWW
 
             if (_inputs.Inputs.Jump.triggered)
             {
+                GameManager.Instance.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
                 if (_physics.IsGrounded)
                     _partJump.Play();
                 _physics.YVelocity = _jumpHeight;

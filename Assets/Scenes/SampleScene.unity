@@ -272,7 +272,7 @@ MonoBehaviour:
   _Master: {fileID: 24100000, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _Music: {fileID: -8047543738030547676, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _SFX: {fileID: -1866816556241439638, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
-  _Jump: {fileID: 0}
+  _Jump: {fileID: 8300000, guid: d7a1b0766caa5c441ba1fed65beec978, type: 3}
   _MusicClip: {fileID: 8300000, guid: 6d8d291746ffdcd408c7c43c91df3b44, type: 3}
   _MusicClip_2: {fileID: 8300000, guid: e66cb5499d880e54bb422da461319b88, type: 3}
 --- !u!4 &206366655
@@ -15745,7 +15745,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aafa165ae73e9a40bd91f7aefda65d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _audioManager: {fileID: 206366654}
+  AudioManager: {fileID: 206366654}
   _dataWriter: {fileID: 1998870021}
 --- !u!114 &1998870023
 MonoBehaviour:
