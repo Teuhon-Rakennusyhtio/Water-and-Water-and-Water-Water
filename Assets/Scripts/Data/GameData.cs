@@ -15,6 +15,10 @@ namespace WaWaWW
             name = nameStr;
             score = scoreInt;
         }
+        public override string ToString()
+        {
+            return $"Gamedata: finishTime={finishTime}, name={name}, score={score}";
+        }
 
     }
 }
