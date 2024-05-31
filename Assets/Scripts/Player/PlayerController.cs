@@ -100,6 +100,7 @@ namespace WaWaWW
 
             if (_inputs.Inputs.Dash.triggered && !_inWater)
             {
+                GameManager.Instance.AudioManager.PlayAudio(GSFX._DASH_1, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
                 _dasher.Dash();
             }
 

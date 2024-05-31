@@ -273,6 +273,8 @@ MonoBehaviour:
   _Music: {fileID: -8047543738030547676, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _SFX: {fileID: -1866816556241439638, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _Jump: {fileID: 8300000, guid: b235cee5ce933fe4fa47882ef53527a8, type: 3}
+  _Dash_1: {fileID: 8300000, guid: ccc438d5527b18e438120ab46e87c9d7, type: 3}
+  _Dash_2: {fileID: 8300000, guid: ccc438d5527b18e438120ab46e87c9d7, type: 3}
   _MusicClip: {fileID: 8300000, guid: 6d8d291746ffdcd408c7c43c91df3b44, type: 3}
   _MusicClip_2: {fileID: 8300000, guid: e66cb5499d880e54bb422da461319b88, type: 3}
 --- !u!4 &206366655

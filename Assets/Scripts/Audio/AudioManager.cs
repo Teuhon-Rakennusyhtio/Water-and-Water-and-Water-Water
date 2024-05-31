@@ -8,7 +8,9 @@ namespace WaWaWW
 {
     public enum GSFX
     {
-        _JUMP
+        _JUMP,
+        _DASH_1,
+        _DASH_2
     }
     public enum GMusic
     {
@@ -33,6 +35,8 @@ namespace WaWaWW
         
         [Header("SFX")]
         [SerializeField] AudioClip _Jump;
+        [SerializeField] AudioClip _Dash_1;
+        [SerializeField] AudioClip _Dash_2;
 
         [Header("Music")]
         [SerializeField] AudioClip _MusicClip;
@@ -112,6 +116,8 @@ namespace WaWaWW
             switch(sfx)
             {
                 case GSFX._JUMP: aSFX.clip = _Jump; break;
+                case GSFX._DASH_1: aSFX.clip = _Dash_1; break;
+                case GSFX._DASH_2: aSFX.clip = _Dash_2; break;
             }
             aSFX.pitch = pitch;
             _sfxAudioPool[_sfxAudioPoolIndex].transform.position = vPos;
