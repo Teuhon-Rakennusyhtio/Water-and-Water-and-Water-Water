@@ -6,7 +6,7 @@ namespace WaWaWW
     public class GameManager : MonoBehaviour
     {
         public static GameManager Instance;
-        [SerializeField] AudioManager _audioManager;
+        [SerializeField] public AudioManager AudioManager;
         [SerializeField] DataWriter _dataWriter;
         public static DataWriter DataWriter { get { return Instance._dataWriter; } }
 
@@ -23,9 +23,9 @@ namespace WaWaWW
         void Update()
         {
             if (UnityEngine.Input.GetKeyDown(KeyCode.P))
-                _audioManager.PlayMusic(GMusic._MUSIC_CLIP);
+                AudioManager.PlayMusic(GMusic._MUSIC_CLIP);
             if (UnityEngine.Input.GetKeyDown(KeyCode.O))
-                _audioManager.PlayMusic(GMusic._MUSIC_CLIP_2);
+                AudioManager.PlayMusic(GMusic._MUSIC_CLIP_2);
         }
 
     }
