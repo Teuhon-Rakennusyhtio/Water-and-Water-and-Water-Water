@@ -12,6 +12,7 @@ namespace WaWaWW
         [SerializeField] Dasher _dasher;
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
+        [SerializeField] SpriteRenderer _renderer;
         [SerializeField] float _speed = 5;
         [SerializeField] float _jumpHeight = 10;
         [Header("Particles")]
@@ -71,21 +72,36 @@ namespace WaWaWW
 
             if (!_inWater)
             {
+                _spriteTransform.rotation = Quaternion.Euler(0, 0, Mathf.MoveTowardsAngle(_spriteTransform.eulerAngles.z, 0, Time.deltaTime * 200));
                 _physics.TargetXVelocity = input.x * _speed;
                 if (waterExited)
                     _physics.Velocity = _waterPhysics.Velocity;
             }
             else
             {
+                _spriteTransform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.right, _waterPhysics.Direction));
                 _waterPhysics.TargetDirection = input;
                 if (waterEntered)
                     _waterPhysics.Direction = _physics.Velocity.normalized;
             }
 
-
-            if (Mathf.Abs(input.x) > 0.01f)
+            if (waterExited)
             {
-                _spriteTransform.localScale = new(input.x > 0 ? 1 : -1, 1, 1);
+                _renderer.flipX = _physics.XVelocity < 0f;
+                _renderer.flipY = false;
+                if (_physics.XVelocity < 0f)
+                {
+                    _spriteTransform.rotation = Quaternion.Euler(0, 0, _spriteTransform.eulerAngles.z + 180);
+                }
+            }
+            else if (Mathf.Abs(input.x) > 0.01f && !_inWater)
+            {
+                _renderer.flipX = input.x < 0f;
+            }
+            else if (_inWater)
+            {
+                _renderer.flipY = _waterPhysics.Direction.x < 0f;
+                _renderer.flipX = false;
             }
 
             if (_inputs.Inputs.Jump.triggered)
