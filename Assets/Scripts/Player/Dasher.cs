@@ -52,27 +52,43 @@ namespace WaWaWW
                 foreach (var dashable in dashables)
                 {
                     Vector2 closestPoint = dashable.ClosestPoint(transform.position);
-                    int iterations = 32;
+                    int iterations = 1024;
                     bool isValid = true;
+                    if (Physics2D.OverlapCircle(closestPoint, 1, _groundLayer))
                     for (int i = 0; i < iterations; i++)
                     {
-                        float magnitude = 1 + i - (i % 4);
+                        float magnitude = (1 + i - (i % 4)) * 0.0025f;
                         Vector2 direction = (i % 4) switch
                         {
                             0 => Vector2.up,
-                            1 => Vector2.left,
-                            3 => Vector2.right,
+                            1 => Vector2.right,
+                            2 => Vector2.left,
                             _ => Vector2.down
                         };
 
-                        if (!Physics2D.OverlapCircle(closestPoint + direction * magnitude, 1, _groundLayer))
+                        Vector2 potentialPoint = closestPoint + direction * magnitude;
+
+                        Vector2 potentialDirection = potentialPoint - (Vector2)transform.position;
+
+                        //Debug.DrawRay(potentialPoint, Vector2.up * 0.5f, Color.red);
+                        //Debug.DrawRay(potentialPoint, Vector2.down * 0.5f, Color.red);
+                        //Debug.DrawRay(potentialPoint, Vector2.left * 0.5f, Color.red);
+                        //Debug.DrawRay(potentialPoint, Vector2.right * 0.5f, Color.red);
+                        //Debug.LogError($"Conditions: not inside ground: {!Physics2D.OverlapCircle(potentialPoint, 1, _groundLayer)}, inside dashable: {(bool)Physics2D.OverlapCircle(potentialPoint, 1, _dashableLayer)}");
+
+                        if (!Physics2D.OverlapCircle(potentialPoint, 0.7f, _groundLayer) &&
+                            Physics2D.OverlapCircle(potentialPoint, 0.1f, _dashableLayer) &&
+                            Vector2.Distance(potentialPoint, transform.position) <= _dashRadius.radius &&
+                            !Physics2D.CircleCast(transform.position, 0.35f, potentialDirection.normalized, potentialDirection.magnitude, _groundLayer))
                         {
                             closestPoint += direction * magnitude;
+                            i = iterations;
                         }
 
                         if (i == iterations - 1)
                         {
                             isValid = false;
+                            _canDash = false;
                         }
                     }
 
