@@ -390,8 +390,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.25
-    height: 0.44444445
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -14274,6 +14274,7 @@ GameObject:
   - component: {fileID: 1685710084}
   - component: {fileID: 1685710083}
   - component: {fileID: 1685710082}
+  - component: {fileID: 1685710086}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -14294,6 +14295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _physics: {fileID: 1685710083}
+  _waterPhysics: {fileID: 1685710086}
   _dasher: {fileID: 987835021}
   _animator: {fileID: 1144390990}
   _spriteTransform: {fileID: 1144390988}
@@ -14307,7 +14309,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1685710081}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9879b8744475a30aabcb003c14f6f660, type: 3}
   m_Name: 
@@ -14381,6 +14383,21 @@ Transform:
   - {fileID: 1302451618}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1685710086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685710081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a81b6affd43ea043ab653d1b74507e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TargetDirection: {x: 0, y: 0}
+  _turnSpeed: 400
+  _swimSpeed: 10
 --- !u!1 &1770211513
 GameObject:
   m_ObjectHideFlags: 0

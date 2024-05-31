@@ -18,7 +18,7 @@ namespace WaWaWW
         // Start is called before the first frame update
         void Start()
         {
-            _dashableLayer = LayerMask.GetMask("Dashable");
+            _dashableLayer = LayerMask.GetMask("Dashable", "Water");
             _dashRadius = GetComponent<CircleCollider2D>();
         }
 

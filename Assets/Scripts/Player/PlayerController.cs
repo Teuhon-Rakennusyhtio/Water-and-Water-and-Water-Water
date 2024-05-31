@@ -8,6 +8,7 @@ namespace WaWaWW
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] CharacterPhysics _physics;
+        [SerializeField] WaterPhysics _waterPhysics;
         [SerializeField] Dasher _dasher;
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
@@ -49,7 +50,10 @@ namespace WaWaWW
 
             Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
 
-            _physics.TargetXVelocity = input.x * _speed;
+            //_physics.TargetXVelocity = input.x * _speed;
+            _waterPhysics.TargetDirection = input;
+
+
             if (Mathf.Abs(input.x) > 0.01f)
             {
                 _spriteTransform.localScale = new(input.x > 0 ? 1 : -1, 1, 1);
