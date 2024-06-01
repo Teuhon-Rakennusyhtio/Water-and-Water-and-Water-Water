@@ -28,7 +28,7 @@ namespace WaWaWW
         // Start is called before the first frame update
         void Start()
         {
-            Application.targetFrameRate = 25;
+            //Application.targetFrameRate = 25;
             _groundLayer = LayerMask.GetMask("Ground");
             _collider = GetComponent<Collider2D>();
         }
