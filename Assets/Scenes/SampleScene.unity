@@ -523,15 +523,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.0010989011
     y: 0
-    width: 1
+    width: 0.99780226
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5.625
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -15510,6 +15510,7 @@ MonoBehaviour:
   XDeceleration: 10
   TargetXVelocity: 0
   TurnSpeed: 1
+  TestVelocity: {x: 0, y: 0}
 --- !u!61 &1685710084
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15586,7 +15587,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetDirection: {x: 0, y: 0}
-  _turnSpeed: 400
+  TemporarySpeed: 0
+  _turnSpeed: 600
   _swimSpeed: 10
 --- !u!1 &1770211513
 GameObject:

@@ -44,7 +44,7 @@ namespace WaWaWW
         // Update is called once per frame
         void Update()
         {
-            bool isInWaterNow = Physics2D.OverlapBox(transform.position, _collider.bounds.size, 0, _waterLayer);
+            bool isInWaterNow = Physics2D.OverlapBox(transform.position, _collider.bounds.size * 0.5f, 0, _waterLayer);
             bool waterEntered = isInWaterNow && !_inWater;
             bool waterExited = !isInWaterNow && _inWater;
             _inWater = isInWaterNow;
@@ -82,7 +82,10 @@ namespace WaWaWW
                 _spriteTransform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.right, _waterPhysics.Direction));
                 _waterPhysics.TargetDirection = input;
                 if (waterEntered)
+                {
                     _waterPhysics.Direction = _physics.Velocity.normalized;
+                    _waterPhysics.TemporarySpeed = _physics.Velocity.magnitude;
+                }
             }
 
             if (waterExited)
@@ -100,7 +103,7 @@ namespace WaWaWW
             }
             else if (_inWater)
             {
-                _renderer.flipY = _waterPhysics.Direction.x < 0f;
+                _renderer.flipY = _waterPhysics.Direction.x < 0.04f;
                 _renderer.flipX = false;
             }
 
@@ -117,6 +120,10 @@ namespace WaWaWW
             if (_inputs.Inputs.Dash.triggered && !_inWater)
             {
                 _dasher.Dash();
+            }
+            else if (_inputs.Inputs.Dash.triggered && _inWater)
+            {
+                _waterPhysics.TemporarySpeed = 20;
             }
 
 
