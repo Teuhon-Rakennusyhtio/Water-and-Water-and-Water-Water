@@ -16,8 +16,6 @@ namespace WaWaWW
                 throw new System.ApplicationException("There can ever be only one GameManager! Something is very wrong...");
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            _dataWriter.WriteToFile(new GameData(1f, "What am I doing", 1));
-            _dataWriter.PrintFile();
         }
 
         void Update()
@@ -26,6 +24,10 @@ namespace WaWaWW
                 AudioManager.PlayMusic(GMusic._MUSIC_CLIP);
             if (UnityEngine.Input.GetKeyDown(KeyCode.O))
                 AudioManager.PlayMusic(GMusic._MUSIC_CLIP_2);
+            if (UnityEngine.Input.GetKeyDown(KeyCode.Space))
+                AudioManager.GoUnderWater();
+            if (UnityEngine.Input.GetKeyDown(KeyCode.M))
+                AudioManager.GoOutOfWater();
         }
 
     }

@@ -272,6 +272,7 @@ MonoBehaviour:
   _Master: {fileID: 24100000, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _Music: {fileID: -8047543738030547676, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _SFX: {fileID: -1866816556241439638, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
+  _Underwater_SFX: {fileID: 3440852011944546916, guid: bb6aa07a1bf86e64699a80b5ea8fe713, type: 2}
   _Jump: {fileID: 8300000, guid: b235cee5ce933fe4fa47882ef53527a8, type: 3}
   _Dash_1: {fileID: 8300000, guid: ccc438d5527b18e438120ab46e87c9d7, type: 3}
   _Dash_2: {fileID: 8300000, guid: ccc438d5527b18e438120ab46e87c9d7, type: 3}
@@ -523,15 +524,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.0010989011
+    x: 0
     y: 0
-    width: 0.99780226
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8
+  orthographic size: 5.625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

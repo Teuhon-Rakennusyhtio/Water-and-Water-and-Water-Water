@@ -21,7 +21,8 @@ namespace WaWaWW
     {
         _MIXER_MASTER,
         _MIXER_MUSIC,
-        _MIXER_SFX
+        _MIXER_SFX,
+        _MIXER_UNDERWATER
     }
     public class AudioManager : MonoBehaviour
     {
@@ -32,6 +33,7 @@ namespace WaWaWW
         [SerializeField] private AudioMixer _Master = null;
         [SerializeField] private AudioMixerGroup _Music = null;
         [SerializeField] private AudioMixerGroup _SFX = null;
+        [SerializeField] private AudioMixerGroup _Underwater_SFX = null;
         
         [Header("SFX")]
         [SerializeField] AudioClip _Jump;
@@ -109,7 +111,7 @@ namespace WaWaWW
             
         }
 
-        //Missing switch
+
         public void PlayAudio(GSFX sfx, Vector3 vPos, float pitch = 1f)
         {
             AudioSource aSFX = _sfxAudioPool[_sfxAudioPoolIndex].GetComponent<AudioSource>();
@@ -124,6 +126,22 @@ namespace WaWaWW
             aSFX.Play();
             _sfxAudioPoolIndex++;
             if(_sfxAudioPoolIndex >= _sfxAudioPoolSize) _sfxAudioPoolIndex = 0;
+        }
+
+        public void GoUnderWater()
+        {
+            foreach (GameObject g in _sfxAudioPool)
+            {
+                g.GetComponent<AudioSource>().outputAudioMixerGroup = _Underwater_SFX;
+            }
+        }
+
+        public void GoOutOfWater()
+        {
+            foreach (GameObject g in _sfxAudioPool)
+            {
+                g.GetComponent<AudioSource>().outputAudioMixerGroup = _SFX;
+            }
         }
 
         public void PlayMusic(GMusic musicClip)
