@@ -12,6 +12,8 @@ namespace WaWaWW
 
         public void FinishLevel()
         {
+            Timer timer = FindAnyObjectByType<Timer>();
+            Debug.Log(timer.Time);
             SceneManager.LoadScene(titleStr);
         }
     }
