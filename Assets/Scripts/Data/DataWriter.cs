@@ -99,6 +99,11 @@ namespace WaWaWW
             return returnedJson;
         }
 
+        public void ClearData()
+        {
+            string fullpath = Application.persistentDataPath + fileName;
+            File.Delete(fullpath);
+        }
 
     }
 }

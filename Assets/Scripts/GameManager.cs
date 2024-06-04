@@ -6,7 +6,7 @@ namespace WaWaWW
     public class GameManager : MonoBehaviour
     {
         static GameManager _instance;
-        public static GameManager Instance 
+        public static GameManager Instance
         {
             get
             {
@@ -18,7 +18,7 @@ namespace WaWaWW
             }
         }
         [SerializeField] AudioManager _audioManager;
-        public static AudioManager AudioManager { get {return Instance._audioManager; } }
+        public static AudioManager AudioManager { get { return Instance._audioManager; } }
         [SerializeField] DataWriter _dataWriter;
         public static DataWriter DataWriter { get { return Instance._dataWriter; } }
 
@@ -29,7 +29,7 @@ namespace WaWaWW
 
         void Update()
         {
-            
+
         }
 
     }
