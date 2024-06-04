@@ -37,7 +37,7 @@ namespace WaWaWW
             }
         }
 
-        void Die()
+        public void Die()
         {
             _lastCheckpoint.Respawn(transform);
             //Debug.Log("Dead");
