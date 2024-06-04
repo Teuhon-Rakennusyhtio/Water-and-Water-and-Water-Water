@@ -5,7 +5,18 @@ namespace WaWaWW
 {
     public class GameManager : MonoBehaviour
     {
-        public static GameManager Instance;
+        static GameManager _instance;
+        public static GameManager Instance 
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = Instantiate(Resources.Load<GameObject>("Game Manager").GetComponent<GameManager>());
+                }
+                return _instance;
+            }
+        }
         [SerializeField] AudioManager _audioManager;
         public static AudioManager AudioManager { get {return Instance._audioManager; } }
         [SerializeField] DataWriter _dataWriter;
@@ -13,9 +24,6 @@ namespace WaWaWW
 
         void Awake()
         {
-            if (Instance != null)
-                throw new System.ApplicationException("There can ever be only one GameManager! Something is very wrong...");
-            Instance = this;
             DontDestroyOnLoad(gameObject);
         }
 
