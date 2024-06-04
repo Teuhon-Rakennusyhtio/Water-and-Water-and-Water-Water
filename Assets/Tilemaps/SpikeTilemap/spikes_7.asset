@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: spikes_7
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -1242747403, guid: 8d6b39dc2a84f54458aaeda6e338d274, type: 3}
+  m_Sprite: {fileID: 1303174841, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
