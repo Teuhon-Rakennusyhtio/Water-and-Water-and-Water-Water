@@ -30,7 +30,7 @@ namespace WaWaWW
             _physics.XVelocity = _dashDirection.x * _dashMagnitude;
             _physics.YVelocity = _dashDirection.y * _dashMagnitude;
             float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
-            GameManager.Instance.AudioManager.PlayAudio(GSFX._DASH_1, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
+            GameManager.AudioManager.PlayAudio(GSFX._DASH_1, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
             _partDash.transform.localEulerAngles = new Vector3(0, 0, angle);
             _partDash.Play();
         }

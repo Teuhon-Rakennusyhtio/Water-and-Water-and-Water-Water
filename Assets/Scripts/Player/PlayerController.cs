@@ -19,13 +19,14 @@ namespace WaWaWW
         [SerializeField] ParticleSystem _partJump;
         Input _inputs;
         float _grounded = 0f, _groundedCooldown = 0f;
-        LayerMask _waterLayer;
+        LayerMask _waterLayer, _levelExit;
         BoxCollider2D _collider;
         bool _inWater;
 
         void Start()
         {
             _waterLayer = LayerMask.GetMask("Water");
+            _levelExit = LayerMask.GetMask("LevelExit");
             _collider = GetComponent<BoxCollider2D>();
         }
 
@@ -63,6 +64,13 @@ namespace WaWaWW
                 _grounded = 0.2f;
             }
 
+            if (Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit))
+            {
+                Collider2D levelExit = Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit);
+                levelExit.GetComponent<LevelExit>().FinishLevel();
+
+            }
+
 
             Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
 
@@ -75,7 +83,10 @@ namespace WaWaWW
                 _spriteTransform.rotation = Quaternion.Euler(0, 0, Mathf.MoveTowardsAngle(_spriteTransform.eulerAngles.z, 0, Time.deltaTime * 200));
                 _physics.TargetXVelocity = input.x * _speed;
                 if (waterExited)
+                {
+                    GameManager.AudioManager.GoOutOfWater();
                     _physics.Velocity = _waterPhysics.Velocity;
+                }
             }
             else
             {
@@ -83,6 +94,7 @@ namespace WaWaWW
                 _waterPhysics.TargetDirection = input;
                 if (waterEntered)
                 {
+                    GameManager.AudioManager.GoUnderWater();
                     _waterPhysics.Direction = _physics.Velocity.normalized;
                     _waterPhysics.TemporarySpeed = _physics.Velocity.magnitude;
                 }
@@ -109,7 +121,7 @@ namespace WaWaWW
 
             if (_inputs.Inputs.Jump.triggered)
             {
-                GameManager.Instance.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
+                GameManager.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
                 if (_physics.IsGrounded)
                     _partJump.Play();
                 _physics.YVelocity = _jumpHeight;
