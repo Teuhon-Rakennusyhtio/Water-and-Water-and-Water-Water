@@ -54,7 +54,7 @@ namespace WaWaWW
 
         void Awake()
         {
-            DontDestroyOnLoad(gameObject);
+            //DontDestroyOnLoad(gameObject);
             if (Instance != null)
                 throw new System.ApplicationException("There should only be one AudioManager! The end times are near...");
             Instance = this;

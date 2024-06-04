@@ -68,57 +68,23 @@ namespace WaWaWW
             }
             else
             {
-                HandleSideCollisions();
-                Debug.DrawRay(transform.position, Vector2.up, Color.green);
-                Vector2 lastPosition = transform.position;
-                Vector2 direction = _velocity.normalized;
+                HandleCollisionAirborne();
+            }
 
-
-                RaycastHit2D hit = Physics2D.BoxCast(lastPosition, _collider.bounds.size, 0, direction, Mathf.Infinity, _groundLayer);
-                if (!hit)
+            if (Physics2D.OverlapBox(transform.position, _collider.bounds.size, 0, _groundLayer))
+            {
+                int iterations = 0;
+                //Vector2 oldPosition = transform.position;
+                while (Physics2D.OverlapBox(transform.position, _collider.bounds.size + Vector3.one * 0.05f, 0, _groundLayer))
                 {
-                    transform.position += (Vector3)_velocity * Time.deltaTime;
+                    iterations++;
+                    float angle = (iterations * 20) % 360;
+                    Vector2 offsetPosition = transform.position + Matrix4x4.Rotate(Quaternion.Euler(0, 0, angle)).MultiplyVector(Vector3.up).normalized * iterations / 400;
+                    transform.position = offsetPosition;
+                    //Debug.DrawLine(oldPosition, offsetPosition, Color.red);
+                    //oldPosition = offsetPosition;
                 }
-                else if ((Vector2)transform.position != hit.centroid)
-                {
-                    Collider2D leftCheck = Physics2D.OverlapBox(hit.centroid + Vector2.left * _collider.bounds.size.x / 4, new(_collider.bounds.size.x / 2, _collider.bounds.size.y), 0, _groundLayer);
-                    Collider2D rightCheck = Physics2D.OverlapBox(hit.centroid + Vector2.right * _collider.bounds.size.x / 4, new(_collider.bounds.size.x / 2, _collider.bounds.size.y), 0, _groundLayer);
-
-                    Vector2 angle = new(Mathf.Abs(direction.x), Mathf.Abs(direction.y));
-                    float angleMultiplier;
-                    float signedAngle = Vector2.SignedAngle(Vector2.right, angle);
-                    float topAngleMultiplier = 0.05f / Mathf.Sin(signedAngle * Mathf.Deg2Rad);
-                    float sideAngleMultiplier = 0.05f / Mathf.Cos(signedAngle * Mathf.Deg2Rad);
-
-                    if ((!leftCheck || !rightCheck) && Mathf.Abs(direction.x) > 0.25f)
-                    {
-                        angleMultiplier = sideAngleMultiplier;
-                    }
-                    else
-                    {
-                        angleMultiplier = topAngleMultiplier;
-                    }
-                    
-                    Vector2 collidedPosition = hit.centroid - direction * angleMultiplier - (Vector2)transform.position;
-                    Vector2 uncollidedPosition = _velocity * Time.deltaTime;
-
-                    if (collidedPosition.magnitude < uncollidedPosition.magnitude)
-                    {
-                        if (Vector2.Dot(collidedPosition, direction) <= 0)
-                        {
-                            //Debug.Log("ho");
-                            _velocity.x = 0f;
-                        }
-                        //Debug.Log("beyond");
-                        transform.position += (Vector3)collidedPosition;
-                        
-                        if (_velocity.y > 0f) _velocity.y = 0f;
-                    }
-                    else
-                    {
-                        transform.position += (Vector3)uncollidedPosition;
-                    }
-                }
+                if (_velocity.y > 0f) _velocity.y = 0f;
             }
         }
 
@@ -150,6 +116,61 @@ namespace WaWaWW
                     float offset = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2).x - _collider.bounds.size.x / 2 - 0.05f;
                     debug3 = rightHit.ClosestPoint(transform.position + Vector3.right * _collider.bounds.size.x / 2 + Vector3.up * direction * _collider.bounds.size.y / 2);
                     transform.position = new(offset, transform.position.y, transform.position.z);
+                }
+            }
+        }
+
+        void HandleCollisionAirborne()
+        {
+            HandleSideCollisions();
+            Debug.DrawRay(transform.position, Vector2.up, Color.green);
+            Vector2 lastPosition = transform.position;
+            Vector2 direction = _velocity.normalized;
+
+
+            RaycastHit2D hit = Physics2D.BoxCast(lastPosition, _collider.bounds.size, 0, direction, Mathf.Infinity, _groundLayer);
+            if (!hit)
+            {
+                transform.position += (Vector3)_velocity * Time.deltaTime;
+            }
+            else if ((Vector2)transform.position != hit.centroid)
+            {
+                Collider2D leftCheck = Physics2D.OverlapBox(hit.centroid + Vector2.left * _collider.bounds.size.x / 4, new(_collider.bounds.size.x / 2, _collider.bounds.size.y), 0, _groundLayer);
+                Collider2D rightCheck = Physics2D.OverlapBox(hit.centroid + Vector2.right * _collider.bounds.size.x / 4, new(_collider.bounds.size.x / 2, _collider.bounds.size.y), 0, _groundLayer);
+
+                Vector2 angle = new(Mathf.Abs(direction.x), Mathf.Abs(direction.y));
+                float angleMultiplier;
+                float signedAngle = Vector2.SignedAngle(Vector2.right, angle);
+                float topAngleMultiplier = 0.05f / Mathf.Sin(signedAngle * Mathf.Deg2Rad);
+                float sideAngleMultiplier = 0.05f / Mathf.Cos(signedAngle * Mathf.Deg2Rad);
+
+                if ((!leftCheck || !rightCheck) && Mathf.Abs(direction.x) > 0.25f)
+                {
+                    angleMultiplier = sideAngleMultiplier;
+                }
+                else
+                {
+                    angleMultiplier = topAngleMultiplier;
+                }
+                
+                Vector2 collidedPosition = hit.centroid - direction * angleMultiplier - (Vector2)transform.position;
+                Vector2 uncollidedPosition = _velocity * Time.deltaTime;
+
+                if (collidedPosition.magnitude < uncollidedPosition.magnitude)
+                {
+                    if (Vector2.Dot(collidedPosition, direction) <= 0)
+                    {
+                        //Debug.Log("ho");
+                        _velocity.x = 0f;
+                    }
+                    //Debug.Log("beyond");
+                    transform.position += (Vector3)collidedPosition;
+                    
+                    if (_velocity.y > 0f && angleMultiplier == topAngleMultiplier) _velocity.y = 0f;
+                }
+                else
+                {
+                    transform.position += (Vector3)uncollidedPosition;
                 }
             }
         }
