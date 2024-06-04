@@ -121,12 +121,14 @@ namespace WaWaWW
 
             if (_inputs.Inputs.Jump.triggered)
             {
-                GameManager.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
                 if (_physics.IsGrounded)
+                {
+                    GameManager.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
                     _partJump.Play();
-                _physics.YVelocity = _jumpHeight;
-                _grounded = 0f;
-                _groundedCooldown = 0.2f;
+                    _physics.YVelocity = _jumpHeight;
+                    _grounded = 0f;
+                    _groundedCooldown = 0.2f;
+                }
             }
 
             if (_inputs.Inputs.Dash.triggered && !_inWater)
