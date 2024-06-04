@@ -67,7 +67,7 @@ namespace WaWaWW
             if (Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit))
             {
                 Collider2D levelExit = Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit);
-                levelExit.GetComponent<LevelExit>().FinishLevel();
+                levelExit.GetComponent<LevelExit>().EnableTimerPrompt();
 
             }
 

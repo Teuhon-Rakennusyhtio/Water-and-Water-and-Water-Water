@@ -11,13 +11,21 @@ namespace WaWaWW
     {
         private string titleStr = "TitleScreen";
         [SerializeField] UIController _uiController;
+        [SerializeField] Timer _timer;
 
-        public void FinishLevel()
+        public void EnableTimerPrompt()
         {
             _uiController.ToggleVisibility(true);
-            Timer timer = FindAnyObjectByType<Timer>();
-            Debug.Log(timer.Time);
-            // SceneManager.LoadScene(titleStr);
+            _timer.IsPaused(true);
+            Debug.Log(_timer.Time);
+        }
+        public void ChangeToLevel(string levelName)
+        {
+            SceneManager.LoadScene(levelName);
+        }
+        public void ReturnToTitle()
+        {
+            SceneManager.LoadScene(titleStr);
         }
     }
 }

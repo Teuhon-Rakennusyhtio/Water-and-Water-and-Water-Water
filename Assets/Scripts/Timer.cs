@@ -7,7 +7,7 @@ namespace WaWaWW
     public class Timer : MonoBehaviour
     {
         [SerializeField] TextMeshProUGUI _textMeshPro;
-        public float Time {get; set;}
+        public float Time { get; set; }
         bool paused = false;
         void Update()
         {
@@ -16,15 +16,15 @@ namespace WaWaWW
             if (UnityEngine.Input.GetKeyDown(KeyCode.R))
                 Reset();
             if (UnityEngine.Input.GetKeyDown(KeyCode.P))
-                Toggle();
+                IsPaused(true);
         }
         void FixedUpdate()
         {
             _textMeshPro.text = "Time: " + (int)Time;
         }
-        public void Toggle()
+        public void IsPaused(bool state)
         {
-            paused = !paused;
+            paused = state;
         }
         public void Reset()
         {
