@@ -15,10 +15,16 @@ namespace WaWaWW
         LayerMask _groundLayer;
         CircleCollider2D _dashRadius;
         Vector2 _dashDirection;
+        Vector2 _dashPosition;
         bool _canDash;
+        public bool DashFinished { private set; get; }
+        public bool CanDash { get { return _canDash; } }
+        public Vector2 DashDirection { get { return _dashDirection; } }
+
         // Start is called before the first frame update
         void Start()
         {
+            DashFinished = true;
             _dashableLayer = LayerMask.GetMask("Dashable", "Water");
             _groundLayer = LayerMask.GetMask("Ground");
             _dashRadius = GetComponent<CircleCollider2D>();
@@ -27,16 +33,32 @@ namespace WaWaWW
         public void Dash()
         {
             if (!_canDash) return;
-            _physics.XVelocity = _dashDirection.x * _dashMagnitude;
-            _physics.YVelocity = _dashDirection.y * _dashMagnitude;
+            DashFinished = false;
+            _physics.enabled = false;
+            //_physics.XVelocity = _dashDirection.x * _dashMagnitude;
+            //_physics.YVelocity = _dashDirection.y * _dashMagnitude;
             float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
-            GameManager.AudioManager.PlayAudio(GSFX._DASH_1, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
+            GameManager.AudioManager.PlayAudio(GSFX._DASH_1, transform.position, pitch: Random.Range(0.85f, 1.1f));
             _partDash.transform.localEulerAngles = new Vector3(0, 0, angle);
             _partDash.Play();
+            StartCoroutine(IEDash());
+        }
+
+        IEnumerator IEDash()
+        {
+            while (Vector2.Dot((_dashPosition - (Vector2)transform.position).normalized, _dashDirection) > 0f)
+            {
+                transform.parent.position += (Vector3)_dashDirection * _dashMagnitude * Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
+            _physics.enabled = true;
+            _physics.Velocity = _dashDirection * _dashMagnitude;
+            DashFinished = true;
         }
 
         void OnDisable()
         {
+            DashFinished = true;
             _indicatorBase.localScale = Vector3.zero;
         }
 
@@ -44,7 +66,7 @@ namespace WaWaWW
         void Update()
         {
             Collider2D[] dashables = Physics2D.OverlapCircleAll(transform.position, _dashRadius.radius, _dashableLayer);
-            if (dashables.Length > 0)
+            if (dashables.Length > 0 && DashFinished)
             {
                 _canDash = true;
                 _indicatorBase.localScale = Vector3.one;
@@ -102,6 +124,7 @@ namespace WaWaWW
                 }
                 _indicatorBase.localPosition = usedDashable;
                 _dashDirection = (usedDashable - (Vector2)transform.position).normalized;
+                _dashPosition = usedDashable;
                 float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
                 _indicatorPointer.localEulerAngles = new Vector3(0, 0, angle);
                 

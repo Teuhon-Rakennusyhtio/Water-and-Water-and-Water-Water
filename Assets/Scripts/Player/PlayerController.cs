@@ -21,13 +21,50 @@ namespace WaWaWW
         float _grounded = 0f, _groundedCooldown = 0f;
         LayerMask _waterLayer, _levelExit;
         BoxCollider2D _collider;
-        bool _inWater;
+        
+        public PlayerState CurrentState;
+        public CharacterPhysics GroundPhysics { get { return _physics; } }
+        public WaterPhysics WaterPhysics { get { return _waterPhysics; } }
+        public Dasher Dasher { get { return _dasher; } }
+        public Animator Animator { get { return _animator; } }
+        public Transform SpriteTransform { get { return _spriteTransform; } }
+        public SpriteRenderer SpriteRenderer { get { return _renderer; } }
+        public ParticleSystem JumpParticle { get { return _partJump; } }
+        public BoxCollider2D Collider { get { return _collider; } }
+        public float JumpHeight { get { return _jumpHeight; } }
+        public float Speed { get { return _speed; } }
+        public Vector2 MoveInput { private set; get; }
+        public bool JumpInput { private set; get; }
+        public bool DashInput { private set; get; }
+        public bool InWater { private set; get; }
+        public bool Grounded
+        {
+            get
+            {
+                return _grounded > 0f;
+            }
+            set
+            {
+                if (value)
+                {
+                    _grounded = 0.2f;
+                    _groundedCooldown = 0f;
+                }
+                else
+                {
+                    _grounded = 0f;
+                    _groundedCooldown = 0.1f;
+                }
+            }
+        }
 
         void Start()
         {
             _waterLayer = LayerMask.GetMask("Water");
             _levelExit = LayerMask.GetMask("LevelExit");
             _collider = GetComponent<BoxCollider2D>();
+            CurrentState = new PlayerGroundedState(this);
+            CurrentState.Start();
         }
 
         void OnEnable()
@@ -45,11 +82,7 @@ namespace WaWaWW
         // Update is called once per frame
         void Update()
         {
-            bool isInWaterNow = Physics2D.OverlapBox(transform.position, _collider.bounds.size * 0.5f, 0, _waterLayer);
-            bool waterEntered = isInWaterNow && !_inWater;
-            bool waterExited = !isInWaterNow && _inWater;
-            _inWater = isInWaterNow;
-
+            InWater = Physics2D.OverlapBox(transform.position, _collider.bounds.size * 0.5f, 0, _waterLayer);
 
             if (_grounded > 0f)
             {
@@ -71,89 +104,11 @@ namespace WaWaWW
 
             }
 
+            MoveInput = _inputs.Inputs.Directional.ReadValue<Vector2>();
+            JumpInput = _inputs.Inputs.Jump.triggered;
+            DashInput = _inputs.Inputs.Dash.triggered;
 
-            Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
-
-            _dasher.enabled = !_inWater;
-            _waterPhysics.enabled = _inWater;
-            _physics.enabled = !_inWater;
-
-            if (!_inWater)
-            {
-                _spriteTransform.rotation = Quaternion.Euler(0, 0, Mathf.MoveTowardsAngle(_spriteTransform.eulerAngles.z, 0, Time.deltaTime * 200));
-                _physics.TargetXVelocity = input.x * _speed;
-                if (waterExited)
-                {
-                    GameManager.AudioManager.GoOutOfWater();
-                    _physics.Velocity = _waterPhysics.Velocity;
-                }
-            }
-            else
-            {
-                _spriteTransform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.right, _waterPhysics.Direction));
-                _waterPhysics.TargetDirection = input;
-                if (waterEntered)
-                {
-                    GameManager.AudioManager.GoUnderWater();
-                    _waterPhysics.Direction = _physics.Velocity.normalized;
-                    _waterPhysics.TemporarySpeed = _physics.Velocity.magnitude;
-                }
-            }
-
-            if (waterExited)
-            {
-                _renderer.flipX = _physics.XVelocity < 0f;
-                _renderer.flipY = false;
-                if (_physics.XVelocity < 0f)
-                {
-                    _spriteTransform.rotation = Quaternion.Euler(0, 0, _spriteTransform.eulerAngles.z + 180);
-                }
-            }
-            else if (Mathf.Abs(input.x) > 0.01f && !_inWater)
-            {
-                _renderer.flipX = input.x < 0f;
-            }
-            else if (_inWater)
-            {
-                _renderer.flipY = _waterPhysics.Direction.x < 0.04f;
-                _renderer.flipX = false;
-            }
-
-            if (_inputs.Inputs.Jump.triggered)
-            {
-                if (_physics.IsGrounded)
-                {
-                    GameManager.AudioManager.PlayAudio(GSFX._JUMP, transform.position, pitch: UnityEngine.Random.Range(0.85f, 1.1f));
-                    _partJump.Play();
-                    _physics.YVelocity = _jumpHeight;
-                    _grounded = 0f;
-                    _groundedCooldown = 0.2f;
-                }
-            }
-
-            if (_inputs.Inputs.Dash.triggered && !_inWater)
-            {
-                _dasher.Dash();
-            }
-            else if (_inputs.Inputs.Dash.triggered && _inWater)
-            {
-                _waterPhysics.TemporarySpeed = 20;
-            }
-
-
-
-            HandleAnimations();
-        }
-
-        void HandleAnimations()
-        {
-            Vector2 input = _inputs.Inputs.Directional.ReadValue<Vector2>();
-            _animator.SetBool("IsGrounded", _grounded > 0f);
-            _animator.SetFloat("UpDown", _physics.YVelocity);
-            _animator.SetBool("IsMoving", Mathf.Abs(input.x) > 0.01f);
-            float speedMagnitude = Mathf.Abs(_physics.XVelocity) / _speed;
-            float speed = (input.x > 0f && _physics.XVelocity > 0f) || (input.x < 0f && _physics.XVelocity < 0f) ? Mathf.Max(0.1f, speedMagnitude) : 0.1f;
-            _animator.SetFloat("MoveSpeed", speed);
+            CurrentState.Update();
         }
     }
 }

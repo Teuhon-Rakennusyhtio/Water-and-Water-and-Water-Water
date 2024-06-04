@@ -1072,15 +1072,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.0013531799
     y: 0
-    width: 0.33333334
-    height: 0.44444445
+    width: 0.99594045
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8
+  orthographic size: 6.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -6987,7 +6987,7 @@ MonoBehaviour:
   _indicatorBase: {fileID: 105534432}
   _indicatorPointer: {fileID: 1459524059}
   _physics: {fileID: 1685710083}
-  _dashMagnitude: 20
+  _dashMagnitude: 17
   _partDash: {fileID: 952081284}
 --- !u!1 &1006098881
 GameObject:
