@@ -104,7 +104,7 @@ namespace WaWaWW
                     aSource.maxDistance = 100000000000.0f;
                 }
 
-                DontDestroyOnLoad(_sfxAudioPool[i]);
+                DontDestroyOnLoad(_musicPool[i]);
             }
             _sfxAudioPoolIndex = 0;
             _musicPoolIndex = 0;

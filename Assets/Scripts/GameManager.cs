@@ -29,10 +29,7 @@ namespace WaWaWW
 
         void Update()
         {
-            if (UnityEngine.Input.GetKeyDown(KeyCode.P))
-                AudioManager.PlayMusic(GMusic._MUSIC_CLIP);
-            if (UnityEngine.Input.GetKeyDown(KeyCode.O))
-                AudioManager.PlayMusic(GMusic._MUSIC_CLIP_2);
+            
         }
 
     }
