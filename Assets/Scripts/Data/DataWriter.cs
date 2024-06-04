@@ -21,12 +21,24 @@ namespace WaWaWW
         public void WriteToFile(GameData data)
         {
             string fullPath = Application.persistentDataPath + fileName;
+            string dataString;
+            GameData[] dataArray;
             // Get current data from file and add the new data
-            GameData[] tempLoadData = JsonHelper.FromJson<GameData>(ReadJson(fullPath));
-            gameDataList = new List<GameData>(tempLoadData);
-            gameDataList.Add(data);
-            GameData[] array = gameDataList.ToArray();
-            string dataString = JsonHelper.ToJson(array, true);
+            // This is kinda shit code
+            if (File.Exists(fullPath))
+            {
+                dataArray = JsonHelper.FromJson<GameData>(ReadJson(fullPath));
+                gameDataList = new List<GameData>(dataArray);
+                gameDataList.Add(data);
+                dataArray = gameDataList.ToArray();
+                dataString = JsonHelper.ToJson(dataArray, true);
+            }
+            else
+            {
+                GameData[] firstArray = { data };
+                dataString = JsonHelper.ToJson(firstArray, true);
+            }
+
             //Write changed data to file
             try
             {
@@ -71,7 +83,7 @@ namespace WaWaWW
             {
                 Debug.Log(d.ToString());
             }
-            
+
         }
 
         string ReadJson(string fullPath)
@@ -87,6 +99,11 @@ namespace WaWaWW
             return returnedJson;
         }
 
+        public void ClearData()
+        {
+            string fullpath = Application.persistentDataPath + fileName;
+            File.Delete(fullpath);
+        }
 
     }
 }

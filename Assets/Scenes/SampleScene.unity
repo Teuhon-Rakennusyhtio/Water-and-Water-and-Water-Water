@@ -1072,9 +1072,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.0013531799
+    x: 0.0018552876
     y: 0
-    width: 0.99594045
+    width: 0.99628943
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -17250,6 +17250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e075c4de611b3b49a3d623c956a5332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _tMP_InputField: {fileID: 367580640}
 --- !u!1 &1872128796
 GameObject:
   m_ObjectHideFlags: 0
@@ -29059,6 +29060,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 2067797469}
+        m_TargetAssemblyTypeName: WaWaWW.LevelExit, Assembly-CSharp
+        m_MethodName: SubmitPlayerData
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2067797469}
         m_TargetAssemblyTypeName: WaWaWW.LevelExit, Assembly-CSharp
         m_MethodName: ReturnToTitle

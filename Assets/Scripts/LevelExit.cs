@@ -19,6 +19,12 @@ namespace WaWaWW
             _timer.IsPaused(true);
             Debug.Log(_timer.Time);
         }
+        public void SubmitPlayerData()
+        {
+            GameData dataToSubmit = new GameData(_timer.Time, _uiController.ReturnPlayerName(), 0);
+            Debug.Log(dataToSubmit);
+            GameManager.DataWriter.WriteToFile(dataToSubmit);
+        }
         public void ChangeToLevel(string levelName)
         {
             SceneManager.LoadScene(levelName);
