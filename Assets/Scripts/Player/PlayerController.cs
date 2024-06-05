@@ -37,6 +37,7 @@ namespace WaWaWW
         public bool JumpInput { private set; get; }
         public bool DashInput { private set; get; }
         public bool InWater { private set; get; }
+        public bool IsFrozen { private set; get; } = false;
         public bool Grounded
         {
             get
@@ -100,9 +101,11 @@ namespace WaWaWW
             if (Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit))
             {
                 Collider2D levelExit = Physics2D.OverlapBox(_collider.transform.position, _collider.bounds.size, 0, _levelExit);
-                levelExit.GetComponent<LevelExit>().EnableTimerPrompt();
-
+                levelExit.GetComponent<LevelExit>().EnableExitPrompt();
+                _collider.transform.position = levelExit.transform.position;
+                IsFrozen = true;
             }
+
 
             MoveInput = _inputs.Inputs.Directional.ReadValue<Vector2>();
             JumpInput = _inputs.Inputs.Jump.triggered;

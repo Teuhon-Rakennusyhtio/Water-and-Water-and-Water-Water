@@ -1080,7 +1080,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6.5
+  orthographic size: 5.625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -17178,7 +17178,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1833460270
 RectTransform:
   m_ObjectHideFlags: 0
@@ -29569,7 +29569,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -29622,10 +29622,10 @@ Tilemap:
     m_Data: {fileID: -1246438869, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 1442059327, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 1373262408, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 1373262408, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 2017676183, guid: fdf50bf671896494c90dd4d292ef4dc6, type: 3}
   m_TileMatrixArray:

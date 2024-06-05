@@ -13,7 +13,7 @@ namespace WaWaWW
         [SerializeField] UIController _uiController;
         [SerializeField] Timer _timer;
 
-        public void EnableTimerPrompt()
+        public void EnableExitPrompt()
         {
             _uiController.ToggleVisibility(true);
             _timer.IsPaused(true);
