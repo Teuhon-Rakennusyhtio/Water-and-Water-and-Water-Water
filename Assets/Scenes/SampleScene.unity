@@ -16798,6 +16798,7 @@ GameObject:
   - component: {fileID: 1672535978}
   - component: {fileID: 1672535977}
   - component: {fileID: 1672535976}
+  - component: {fileID: 1672535979}
   m_Layer: 8
   m_Name: Electricity
   m_TagString: Untagged
@@ -16943,6 +16944,27 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!95 &1672535979
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672535974}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 98dd189305184c64fa04fe944b47f338, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1685710081
 GameObject:
   m_ObjectHideFlags: 0
