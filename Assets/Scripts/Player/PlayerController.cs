@@ -13,6 +13,7 @@ namespace WaWaWW
         [SerializeField] Animator _animator;
         [SerializeField] Transform _spriteTransform;
         [SerializeField] SpriteRenderer _renderer;
+        [SerializeField] Trail _trail;
         [SerializeField] float _speed = 5;
         [SerializeField] float _jumpHeight = 10;
         [Header("Particles")]
@@ -31,6 +32,7 @@ namespace WaWaWW
         public SpriteRenderer SpriteRenderer { get { return _renderer; } }
         public ParticleSystem JumpParticle { get { return _partJump; } }
         public BoxCollider2D Collider { get { return _collider; } }
+        public Trail Trail { get { return _trail; } }
         public float JumpHeight { get { return _jumpHeight; } }
         public float Speed { get { return _speed; } }
         public Vector2 MoveInput { private set; get; }

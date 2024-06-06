@@ -20,6 +20,7 @@ namespace WaWaWW
         {
             PlayerController.WaterPhysics.enabled = false;
             PlayerController.GroundPhysics.enabled = true;
+            PlayerController.Grounded = false;
         }
 
         public override void Update()
@@ -30,6 +31,11 @@ namespace WaWaWW
             if (Mathf.Abs(PlayerController.MoveInput.x) > 0.01f)
             {
                 PlayerController.SpriteRenderer.flipX = PlayerController.MoveInput.x < 0f;
+            }
+
+            if (PlayerController.Grounded)
+            {
+                PlayerController.Trail.TrailEnabled = false;
             }
 
             if (PlayerController.JumpInput && PlayerController.Grounded)
