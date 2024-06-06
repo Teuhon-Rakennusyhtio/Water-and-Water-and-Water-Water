@@ -13,6 +13,7 @@ namespace WaWaWW
 
         public override void Exit()
         {
+            PlayerController.Animator.SetBool("IsSwimming", false);
             PlayerController.GroundPhysics.enabled = true;
             PlayerController.GroundPhysics.Velocity = PlayerController.WaterPhysics.Velocity;
             PlayerController.WaterPhysics.enabled = false;
@@ -29,6 +30,7 @@ namespace WaWaWW
 
         public override void Start()
         {
+            PlayerController.Animator.SetBool("IsSwimming", true);
             PlayerController.Dasher.enabled = false;
             PlayerController.WaterPhysics.enabled = true;
             PlayerController.WaterPhysics.Direction = PlayerController.GroundPhysics.Velocity.normalized;
