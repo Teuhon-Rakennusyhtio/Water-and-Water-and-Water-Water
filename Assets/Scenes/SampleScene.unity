@@ -1782,15 +1782,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.001768868
-    y: 0.002096436
-    width: 0.9964623
-    height: 0.9958071
+    x: 0
+    y: 0.0031847134
+    width: 1
+    height: 0.9936306
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6.1875
+  orthographic size: 6.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -31722,6 +31722,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7220378911661792313}
   m_SourcePrefab: {fileID: 100100000, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
+--- !u!4 &308618109374413883 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 513112988487603597, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
+  m_PrefabInstance: {fileID: 308618109374413882}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7220378911661792312 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1759039491042455242, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
@@ -31739,7 +31744,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bcf8121e04a8b409c3472fa622bc89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 1685710082}
+  _player: {fileID: 1685710085}
+  _tentacle: {fileID: 308618109374413883}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
