@@ -49,6 +49,8 @@ namespace WaWaWW
                 PlayerController.WaterPhysics.TemporarySpeed = 20;
             }
 
+            PlayerController.Trail.TrailEnabled = PlayerController.WaterPhysics.TemporarySpeed > PlayerController.WaterPhysics.TargetSpeed;
+
             if (!PlayerController.InWater)
             {
                 ChangeState(new PlayerGroundedState(PlayerController));

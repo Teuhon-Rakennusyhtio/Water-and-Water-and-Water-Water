@@ -10,6 +10,7 @@ namespace WaWaWW
         public Vector2 Direction { get { return _direction; } set { _direction = value.normalized; } }
         public Vector2 Velocity { get { return _direction * TemporarySpeed; } }
         public float TemporarySpeed;
+        public float TargetSpeed { get { return _swimSpeed; } }
         [SerializeField] float _turnSpeed = 200;
         [SerializeField] float _swimSpeed = 10;
         Vector2 _direction;
