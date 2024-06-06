@@ -13,6 +13,7 @@ namespace WaWaWW
 
         public override void Exit()
         {
+            PlayerController.Animator.SetBool("IsDashing", false);
             //PlayerController.Trail.TrailEnabled = false;
             PlayerController.SpriteRenderer.flipX = PlayerController.GroundPhysics.XVelocity < 0f;
             PlayerController.SpriteRenderer.flipY = false;
@@ -24,6 +25,9 @@ namespace WaWaWW
 
         public override void Start()
         {
+           
+            PlayerController.Animator.Play("P_dash");
+            PlayerController.Animator.SetBool("IsDashing", true);
             PlayerController.Dasher.Dash();
             PlayerController.SpriteTransform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.right, PlayerController.Dasher.DashDirection));
             PlayerController.SpriteRenderer.flipY = PlayerController.Dasher.DashDirection.x < 0.04f;
