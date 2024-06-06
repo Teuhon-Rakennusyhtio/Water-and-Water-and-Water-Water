@@ -6,6 +6,7 @@ namespace WaWaWW
 {
     public class Trail : MonoBehaviour
     {
+        [SerializeField] SpriteRenderer _referenceSprite;
         [SerializeField] SpriteRenderer[] _trailParts;
         // Start is called before the first frame update
         void Start()

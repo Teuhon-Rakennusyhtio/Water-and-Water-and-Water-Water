@@ -2340,6 +2340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91a7ac50bbb613a49810443a55d16847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _referenceSprite: {fileID: 1144390987}
   _trailParts:
   - {fileID: 1009784736}
   - {fileID: 228114192}
