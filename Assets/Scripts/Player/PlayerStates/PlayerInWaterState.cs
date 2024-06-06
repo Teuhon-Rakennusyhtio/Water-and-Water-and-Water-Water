@@ -47,6 +47,7 @@ namespace WaWaWW
             if (PlayerController.DashInput)
             {
                 PlayerController.WaterPhysics.TemporarySpeed = 20;
+                GameManager.AudioManager.PlayAudio(GSFX._DASH_1, PlayerController.transform.position);
             }
 
             PlayerController.Trail.TrailEnabled = PlayerController.WaterPhysics.TemporarySpeed > PlayerController.WaterPhysics.TargetSpeed;
