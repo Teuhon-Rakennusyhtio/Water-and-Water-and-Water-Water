@@ -9,50 +9,59 @@ namespace WaWaWW
     {
         [SerializeField] Transform _player;
         [SerializeField] Transform _tentacle;
+        [SerializeField] Transform _tentacleRoot;
         Vector2 _defaultPosition;
         Vector2 _playerVector;
         private float _maxSpeed = 2.4f;
         private float _calculatedSpeed = 0f;
         private float _acceleration = (1.5f - 0.3f) / 5f;
+        private bool _isIdle;
 
         void Awake()
         {
             _defaultPosition = _tentacle.transform.position;
+            _isIdle = true;
         }
 
         void LateUpdate()
         {
             _playerVector = new Vector2(_player.transform.position.x, _player.transform.position.y);
-            if (Vector2.Distance(_defaultPosition, _playerVector) < 7f)
+            if (Vector2.Distance(_tentacleRoot.transform.position, _playerVector) < 6.3f)
             {
+                _isIdle = false;
                 if (_calculatedSpeed < _maxSpeed)
                     _calculatedSpeed += _acceleration * Time.fixedDeltaTime;
-                ReachForPlayer(_calculatedSpeed);
+                CalculateMove(_playerVector, _calculatedSpeed);
             }
-            else if (_defaultPosition != (Vector2)transform.position)
+            else if ((Vector2)transform.position != _defaultPosition && !_isIdle)
             {
-                ReturnToDefaultPosition(_calculatedSpeed);
+                CalculateMove(_defaultPosition, _calculatedSpeed);
             }
-            else if (_defaultPosition == (Vector2)transform.position)
+            else
             {
                 _calculatedSpeed = 0f;
-                // transform.position = new Vector2(_defaultPosition.x + Random.Range(-1f, 1f), _defaultPosition.x + Random.Range(-1f, 1f));
+                _isIdle = true;
+            }
+
+            if (_isIdle)
+            {
+                CalculateMove(Idle(), 2f);
             }
         }
 
-        void ReachForPlayer(float _speed)
+        void CalculateMove(Vector2 _target, float _speed)
         {
-            transform.position = Vector2.MoveTowards(transform.position, _playerVector, _speed * Time.fixedDeltaTime);
+            transform.position = Vector2.MoveTowards(transform.position, _target, _speed * Time.fixedDeltaTime);
         }
 
-        void ReturnToDefaultPosition(float _speed)
+        Vector2 Idle()
         {
-            transform.position = Vector2.MoveTowards(transform.position, _defaultPosition, _speed * Time.fixedDeltaTime);
+            return new Vector2(_defaultPosition.x + SineWave(0.4f), _defaultPosition.y);
         }
 
-        public float SineWave()
+        float SineWave(float _magnitude)
         {
-            return Mathf.Sin(Time.time * 2) * 0.1f;
+            return Mathf.Sin(Time.time * 1.5f) * _magnitude;
         }
     }
 }
