@@ -77,7 +77,13 @@ namespace WaWaWW
                     Vector2 closestPoint = dashable.ClosestPoint(transform.position);
                     int iterations = 1024;
                     bool isValid = true;
-                    if (Physics2D.OverlapCircle(closestPoint, 1, _groundLayer))
+
+                    if (Vector2.Dot(_physics.Velocity.normalized, (closestPoint - (Vector2)transform.position).normalized) < -0.4f && _physics.Velocity != Vector2.zero)
+                    {
+                        isValid = false;
+                    }
+
+                    if (Physics2D.OverlapCircle(closestPoint, 1, _groundLayer) && isValid)
                     for (int i = 0; i < iterations; i++)
                     {
                         float magnitude = (1 + i - (i % 4)) * 0.0025f;
@@ -111,7 +117,7 @@ namespace WaWaWW
                         if (i == iterations - 1)
                         {
                             isValid = false;
-                            _canDash = false;
+                            //_canDash = false;
                         }
                     }
 
@@ -122,11 +128,20 @@ namespace WaWaWW
                         usedDashable = closestPoint;
                     }
                 }
-                _indicatorBase.localPosition = usedDashable;
-                _dashDirection = (usedDashable - (Vector2)transform.position).normalized;
-                _dashPosition = usedDashable;
-                float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
-                _indicatorPointer.localEulerAngles = new Vector3(0, 0, angle);
+
+                if (usedDashable != Vector2.zero)
+                {
+                    _indicatorBase.localPosition = usedDashable;
+                    _dashDirection = (usedDashable - (Vector2)transform.position).normalized;
+                    _dashPosition = usedDashable;
+                    float angle = Vector2.SignedAngle(Vector2.up, _dashDirection);
+                    _indicatorPointer.localEulerAngles = new Vector3(0, 0, angle);
+                }
+                else
+                {
+                    _canDash = false;
+                    _indicatorBase.localScale = Vector3.zero;
+                }
                 
             }
             else
