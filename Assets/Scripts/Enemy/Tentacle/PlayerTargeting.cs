@@ -11,14 +11,13 @@ namespace WaWaWW
         [SerializeField] Transform _tentacle;
         Vector2 _defaultPosition;
         Vector2 _playerVector;
-        private float _maxSpeed = 1f;
+        private float _maxSpeed = 2.4f;
         private float _calculatedSpeed = 0f;
         private float _acceleration = (1.5f - 0.3f) / 5f;
 
         void Awake()
         {
             _defaultPosition = _tentacle.transform.position;
-            Debug.Log(_defaultPosition);
         }
 
         void LateUpdate()
@@ -26,7 +25,7 @@ namespace WaWaWW
             _playerVector = new Vector2(_player.transform.position.x, _player.transform.position.y);
             if (Vector2.Distance(_defaultPosition, _playerVector) < 7f)
             {
-                if (_calculatedSpeed < 2f)
+                if (_calculatedSpeed < _maxSpeed)
                     _calculatedSpeed += _acceleration * Time.fixedDeltaTime;
                 ReachForPlayer(_calculatedSpeed);
             }
@@ -34,12 +33,11 @@ namespace WaWaWW
             {
                 ReturnToDefaultPosition(_calculatedSpeed);
             }
-            else
+            else if (_defaultPosition == (Vector2)transform.position)
             {
                 _calculatedSpeed = 0f;
                 // transform.position = new Vector2(_defaultPosition.x + Random.Range(-1f, 1f), _defaultPosition.x + Random.Range(-1f, 1f));
             }
-            Debug.Log(_calculatedSpeed);
         }
 
         void ReachForPlayer(float _speed)
