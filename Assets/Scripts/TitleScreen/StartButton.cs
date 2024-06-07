@@ -12,7 +12,7 @@ namespace WaWaWW
 
         public void StartGame()
         {
-            SceneManager.LoadScene(gameStartScene);
+            SceneManager.LoadScene("LevelSelect");
 
         }
     }
