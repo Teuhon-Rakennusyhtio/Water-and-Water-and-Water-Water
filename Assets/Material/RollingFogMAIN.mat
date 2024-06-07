@@ -56,6 +56,6 @@ Material:
     m_Floats:
     - _FogSize: 3
     m_Colors:
-    - _FogColor: {r: 0.6320754, g: 0.6320754, b: 0.6320754, a: 0}
+    - _FogColor: {r: 0.6698113, g: 0.6698113, b: 0.6698113, a: 0}
     - _FogSpeed: {r: 0.2, g: 0.2, b: 0, a: 0}
   m_BuildTextureStacks: []
