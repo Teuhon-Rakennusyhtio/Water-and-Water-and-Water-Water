@@ -16,6 +16,7 @@ namespace WaWaWW
         private float _maxSpeed = 2.4f;
         private float _calculatedSpeed = 0f;
         private float _acceleration = (1.5f - 0.3f) / 5f;
+        private float _dragTime;
         private float _sineOffset;
         private bool _isIdle;
 
@@ -72,6 +73,10 @@ namespace WaWaWW
                 return;
             }
             _playerTransform.position = Vector2.MoveTowards(_playerTransform.position, _targetPoint, _speed * Time.fixedDeltaTime);
+            _dragTime = _dragTime + Time.fixedDeltaTime;
+            if (_dragTime > 8f)
+                FindObjectOfType<PlayerHealth>().Die();
+
         }
 
         float SineWave(float _magnitude)
