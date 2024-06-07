@@ -31714,10 +31714,6 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 1685710085}
-    - target: {fileID: 4770278691584885905, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
-      propertyPath: _tentacleTip
-      value: 
-      objectReference: {fileID: 308618109374413883}
     - target: {fileID: 8930202861814872287, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
       propertyPath: m_Name
       value: Tentacle
@@ -31727,11 +31723,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
---- !u!4 &308618109374413883 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2172885095663557433, guid: 891f476666b891a4388c3b20d1705b4c, type: 3}
-  m_PrefabInstance: {fileID: 308618109374413882}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
