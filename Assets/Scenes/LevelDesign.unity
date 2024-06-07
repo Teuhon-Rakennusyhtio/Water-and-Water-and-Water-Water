@@ -97491,7 +97491,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 17
-      m_TileSpriteIndex: 15
+      m_TileSpriteIndex: 9
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -98947,21 +98947,11 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741826
-  - first: {x: -162, y: -22, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 17
-      m_TileSpriteIndex: 10
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741826
   - first: {x: -161, y: -22, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 17
-      m_TileSpriteIndex: 15
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -140093,7 +140083,7 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 6586
+  - m_RefCount: 6585
     m_Data: {fileID: 11400000, guid: 7b22c4940140158428595fab5965e3c8, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
@@ -140114,9 +140104,9 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 29
     m_Data: {fileID: 208485138, guid: c8430e00e99264149803523b95887978, type: 3}
-  - m_RefCount: 341
+  - m_RefCount: 342
     m_Data: {fileID: -1556337134, guid: c8430e00e99264149803523b95887978, type: 3}
-  - m_RefCount: 42
+  - m_RefCount: 41
     m_Data: {fileID: -2125363144, guid: c8430e00e99264149803523b95887978, type: 3}
   - m_RefCount: 114
     m_Data: {fileID: -1842463872, guid: c8430e00e99264149803523b95887978, type: 3}
@@ -140126,14 +140116,14 @@ Tilemap:
     m_Data: {fileID: -1218832208, guid: c8430e00e99264149803523b95887978, type: 3}
   - m_RefCount: 1294
     m_Data: {fileID: 2017805498, guid: c8430e00e99264149803523b95887978, type: 3}
-  - m_RefCount: 3806
+  - m_RefCount: 3804
     m_Data: {fileID: 481731683, guid: c8430e00e99264149803523b95887978, type: 3}
-  - m_RefCount: 113
+  - m_RefCount: 114
     m_Data: {fileID: -60833261, guid: c8430e00e99264149803523b95887978, type: 3}
   - m_RefCount: 393
     m_Data: {fileID: 146227665, guid: c8430e00e99264149803523b95887978, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 6586
+  - m_RefCount: 6585
     m_Data:
       e00: 1
       e01: 0
@@ -140152,7 +140142,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 6586
+  - m_RefCount: 6585
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
