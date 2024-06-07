@@ -12,11 +12,6 @@ namespace WaWaWW
         static string fileName = "/save.json";
         List<GameData> gameDataList = null;
 
-        void Update()
-        {
-            if (UnityEngine.Input.GetKeyDown(KeyCode.Space))
-                PrintFile();
-        }
 
         public void WriteToFile(GameData data)
         {
