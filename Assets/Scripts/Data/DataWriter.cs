@@ -83,7 +83,6 @@ namespace WaWaWW
             {
                 Debug.Log(d.ToString());
             }
-
         }
 
         string ReadJson(string fullPath)
