@@ -5,22 +5,28 @@ using UnityEngine;
 
 namespace WaWaWW
 {
-    public class PlayerTargeting : MonoBehaviour
+    public class IKTargeting : MonoBehaviour
     {
-        [SerializeField] Transform _player;
         [SerializeField] Transform _tentacle;
         [SerializeField] Transform _tentacleRoot;
+        [SerializeField] Transform _tentacleTip;
+        Transform _player;
         Vector2 _defaultPosition;
         Vector2 _playerVector;
         private float _maxSpeed = 2.4f;
         private float _calculatedSpeed = 0f;
         private float _acceleration = (1.5f - 0.3f) / 5f;
+        private float _sineOffset;
         private bool _isIdle;
 
         void Awake()
         {
+            _player = FindObjectOfType<PlayerController>().transform;
             _defaultPosition = _tentacle.transform.position;
             _isIdle = true;
+            Random.InitState((int)transform.position.x + (int)transform.position.y);
+            _sineOffset = Random.Range(0.5f, 1.5f);
+            Random.InitState((int)System.DateTime.Now.Ticks);
         }
 
         void LateUpdate()
@@ -32,6 +38,7 @@ namespace WaWaWW
                 if (_calculatedSpeed < _maxSpeed)
                     _calculatedSpeed += _acceleration * Time.fixedDeltaTime;
                 CalculateMove(_playerVector, _calculatedSpeed);
+                AttemptDrag(_player, _tentacleRoot.transform.position, 1f);
             }
             else if ((Vector2)transform.position != _defaultPosition && !_isIdle)
             {
@@ -58,10 +65,18 @@ namespace WaWaWW
         {
             return new Vector2(_defaultPosition.x + SineWave(0.4f), _defaultPosition.y);
         }
+        void AttemptDrag(Transform _playerTransform, Vector2 _targetPoint, float _speed)
+        {
+            if (Vector2.Distance(_tentacleTip.transform.position, _playerVector) > 0.85f)
+            {
+                return;
+            }
+            _playerTransform.position = Vector2.MoveTowards(_playerTransform.position, _targetPoint, _speed * Time.fixedDeltaTime);
+        }
 
         float SineWave(float _magnitude)
         {
-            return Mathf.Sin(Time.time * 1.5f) * _magnitude;
+            return Mathf.Sin(Time.time * _sineOffset) * _magnitude;
         }
     }
 }

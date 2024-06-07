@@ -110,7 +110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _tentacle: {fileID: 513112988487603597}
-  _tentacleRoot: {fileID: 1329380533572837384}
+  _tentacleRoot: {fileID: 2424262827552190446}
+  _tentacleTip: {fileID: 2172885095663557433}
 --- !u!1 &3015893304796014470
 GameObject:
   m_ObjectHideFlags: 0
