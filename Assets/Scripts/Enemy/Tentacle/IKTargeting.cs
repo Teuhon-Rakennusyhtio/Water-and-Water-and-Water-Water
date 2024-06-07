@@ -7,10 +7,10 @@ namespace WaWaWW
 {
     public class IKTargeting : MonoBehaviour
     {
-        [SerializeField] Transform _player;
         [SerializeField] Transform _tentacle;
         [SerializeField] Transform _tentacleRoot;
         [SerializeField] Transform _tentacleTip;
+        Transform _player;
         Vector2 _defaultPosition;
         Vector2 _playerVector;
         private float _maxSpeed = 2.4f;
@@ -20,6 +20,7 @@ namespace WaWaWW
 
         void Awake()
         {
+            _player = FindObjectOfType<PlayerController>().transform;
             _defaultPosition = _tentacle.transform.position;
             _isIdle = true;
         }
