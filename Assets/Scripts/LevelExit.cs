@@ -17,7 +17,6 @@ namespace WaWaWW
         {
             _uiController.ToggleVisibility(true);
             _timer.IsPaused(true);
-            Debug.Log(_timer.Time);
         }
         public void SubmitPlayerData()
         {
