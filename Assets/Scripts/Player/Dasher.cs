@@ -58,6 +58,7 @@ namespace WaWaWW
 
         void OnDisable()
         {
+            StopAllCoroutines();
             DashFinished = true;
             _indicatorBase.localScale = Vector3.zero;
         }

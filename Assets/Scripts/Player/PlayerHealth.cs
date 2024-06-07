@@ -7,12 +7,14 @@ namespace WaWaWW
     public class PlayerHealth : MonoBehaviour
     {
         [SerializeField] BoxCollider2D _collider;
+        Dasher _dasher;
         LayerMask _damageLayer, _checkpointLayer;
         Checkpoint _lastCheckpoint;
         bool _isAlive = true;
         // Start is called before the first frame update
         void Start()
         {
+            _dasher = GetComponentInChildren<Dasher>();
             _damageLayer = LayerMask.GetMask("Damage");
             _checkpointLayer = LayerMask.GetMask("Checkpoint");
         }
@@ -40,6 +42,8 @@ namespace WaWaWW
         public void Die()
         {
             _lastCheckpoint.Respawn(transform);
+            _dasher.enabled = false;
+            _dasher.enabled = true;
             //Debug.Log("Dead");
         }
     }
