@@ -16,6 +16,7 @@ namespace WaWaWW
         private float _maxSpeed = 2.4f;
         private float _calculatedSpeed = 0f;
         private float _acceleration = (1.5f - 0.3f) / 5f;
+        private float _sineOffset;
         private bool _isIdle;
 
         void Awake()
@@ -23,6 +24,9 @@ namespace WaWaWW
             _player = FindObjectOfType<PlayerController>().transform;
             _defaultPosition = _tentacle.transform.position;
             _isIdle = true;
+            Random.InitState((int)transform.position.x + (int)transform.position.y);
+            _sineOffset = Random.Range(0.5f, 1.5f);
+            Random.InitState((int)System.DateTime.Now.Ticks);
         }
 
         void LateUpdate()
@@ -72,7 +76,7 @@ namespace WaWaWW
 
         float SineWave(float _magnitude)
         {
-            return Mathf.Sin(Time.time * 1.5f) * _magnitude;
+            return Mathf.Sin(Time.time * _sineOffset) * _magnitude;
         }
     }
 }
